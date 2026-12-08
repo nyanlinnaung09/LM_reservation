@@ -1,61 +1,2073 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ef"><title>Lastminute — Make today happen</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#f7f5ef;--white:#fffefa;--ink:#27251f;--muted:#77746b;--brown:#805d3e;--brown-dark:#5c422e;--line:#e7e1d6;--pale:#eee7dc;--green:#466b50;--shadow:0 18px 48px rgba(66,48,29,.09);--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 56px));margin:auto}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(125,103,78,.12)}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;letter-spacing:-.8px}.brand-mark{width:32px;height:32px;display:grid;place-items:center;background:var(--brown);color:#fff;border-radius:50%}.brand-mark svg{width:17px}.nav{display:flex;align-items:center;gap:32px;font-size:13px;font-weight:500;color:#565248}.nav a:hover{color:var(--brown)}.nav-right{display:flex;align-items:center;gap:18px}.sign{font-size:13px;font-weight:600}.btn{border:0;border-radius:9px;padding:12px 17px;font-weight:600;font-size:13px;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-1px)}.btn-dark{background:var(--brown-dark);color:#fff}.btn-dark:hover{background:#493421}.btn-plain{background:transparent;color:var(--ink)}.hero{padding:62px 0 40px;text-align:center;position:relative;overflow:hidden}.hero:before,.hero:after{content:'';position:absolute;width:240px;height:240px;border-radius:50%;background:#ece4d8;opacity:.6;z-index:-1}.hero:before{left:-120px;top:15px}.hero:after{right:-135px;bottom:-90px;width:300px;height:300px}.hero h1{font:600 clamp(44px,6vw,67px)/1.07 var(--serif);letter-spacing:-1.8px;margin:0 auto 14px;max-width:760px}.hero h1 em{color:var(--brown);font-weight:500}.hero p{font-size:15px;color:var(--muted);line-height:1.6;margin:0 auto 31px}.search-box{max-width:1000px;margin:0 auto;padding:8px;display:grid;grid-template-columns:1.2fr 1.2fr 1fr auto;gap:6px;background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);text-align:left}.field{padding:10px 14px;border-right:1px solid var(--line);min-width:0}.field label{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:6px}.field select,.field input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:14px;font-weight:500}.field select{appearance:none}.search-btn{margin:3px;border-radius:10px;padding:0 27px;min-height:56px;display:flex;align-items:center;justify-content:center;gap:9px}.search-btn svg{width:16px}.category-row{display:flex;justify-content:center;gap:9px;margin:29px auto 0;flex-wrap:wrap}.cat{border:1px solid var(--line);background:rgba(255,254,250,.62);color:#5d594f;padding:10px 16px;border-radius:99px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px;transition:.2s}.cat svg{width:15px;height:15px}.cat.active,.cat:hover{background:var(--brown-dark);border-color:var(--brown-dark);color:white}.section{padding:32px 0 76px}.section-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.section h2{font:600 29px/1.15 var(--serif);letter-spacing:-.4px;margin:0 0 7px}.section-sub{font-size:13px;color:var(--muted);margin:0}.filters{display:flex;gap:8px}.filter{background:transparent;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:11px;color:#625e54}.filter.active{color:var(--brown-dark);border-color:#b6a18a;background:#f0e9df}.listings{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.listing{background:var(--white);border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:transform .2s,box-shadow .2s}.listing:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.listing-visual{height:148px;padding:14px;display:flex;align-items:flex-end;justify-content:space-between;background-size:cover;background-position:center;position:relative}.listing-visual:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,22,18,.56),transparent 70%)}.visual-flight{background:linear-gradient(150deg,#d6c9b5 0%,#e7ded0 42%,#a8b1b2 43%,#717c7f 100%)}.visual-dinner{background:linear-gradient(135deg,#b79876,#dfd1bc 45%,#846b56 46%,#3e382f)}.visual-hotel{background:linear-gradient(155deg,#d6c5ad,#b1b5a6 47%,#796a57 48%,#c0a17c)}.visual-bus{background:linear-gradient(145deg,#ded1be,#9f9c8b 48%,#6f7470 49%,#c6a379)}.visual-event{background:linear-gradient(135deg,#d8c8ac,#b69877 48%,#635b4f 49%,#9e856a)}.visual-stay{background:linear-gradient(135deg,#ddd1bd,#abb1a1 50%,#697063 51%,#bea78a)}.visual-label{z-index:1;color:white;font-size:12px;font-weight:600;letter-spacing:.02em}.saved{z-index:1;background:rgba(255,254,250,.92);border:0;width:31px;height:31px;display:grid;place-items:center;border-radius:50%;color:#51483d}.saved svg{width:15px}.listing-body{padding:15px 16px 14px}.source{display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.065em;font-size:9px;font-weight:700;color:var(--brown);margin-bottom:8px}.source .dot{width:6px;height:6px;background:var(--brown);border-radius:50%}.source.individual{color:var(--green)}.source.individual .dot{background:var(--green)}.listing h3{font-size:15px;letter-spacing:-.2px;margin:0 0 5px}.details{color:var(--muted);font-size:11px;display:flex;gap:8px;align-items:center}.details span+span:before{content:'·';margin-right:8px;color:#bbb2a6}.listing-foot{display:flex;align-items:end;justify-content:space-between;border-top:1px solid #eee9e0;margin-top:14px;padding-top:12px}.price{font:600 20px var(--serif)}.price small{font:400 10px var(--sans);color:var(--muted)}.old-price{font-size:10px;color:#9b958a;text-decoration:line-through;margin-left:5px}.time{display:flex;align-items:center;gap:5px;color:#6f6a5f;font-size:10px}.time svg{width:13px;color:var(--brown)}.under{display:flex;justify-content:center;margin-top:24px}.view-all{background:transparent;border:1px solid #cfc4b4;border-radius:8px;color:var(--brown-dark);padding:12px 21px;font-weight:600;font-size:12px}.trust{background:#eee8de;padding:43px 0}.trust-inner{display:flex;align-items:center;justify-content:space-between;gap:36px}.trust h2{font:600 25px var(--serif);margin:0;max-width:260px}.trust-copy{color:#6f6a5f;font-size:12px;line-height:1.65;max-width:350px}.trust-stats{display:flex;gap:38px}.trust-stats strong{display:block;font:600 25px var(--serif);color:var(--brown-dark)}.trust-stats span{font-size:10px;color:#746d61}.seller{padding:55px 0}.seller-box{border-radius:16px;background:var(--brown-dark);color:#fff;padding:30px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px}.seller-box h2{font:600 25px var(--serif);margin:0 0 7px}.seller-box p{color:#ded2c3;font-size:12px;margin:0}.seller-box .btn{background:#f3ede3;color:#493621}.footer{border-top:1px solid var(--line);padding:24px 0 30px;color:#827b70;font-size:11px}.footer-inner{display:flex;justify-content:space-between;align-items:center}.footer-links{display:flex;gap:21px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#29261f;color:#fff;padding:12px 18px;border-radius:9px;font-size:12px;transition:.25s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-menu{display:none}.dialog{border:1px solid var(--line);border-radius:16px;background:var(--white);color:var(--ink);padding:0;width:min(480px,calc(100% - 28px));box-shadow:0 26px 90px rgba(30,25,18,.28)}.dialog::backdrop{background:rgba(35,31,25,.44);backdrop-filter:blur(2px)}.dialog-inner{padding:26px}.dialog h2{font:600 27px var(--serif);margin:0 0 6px}.dialog p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 20px}.dialog-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dialog-field{display:flex;flex-direction:column;gap:6px}.dialog-field.full{grid-column:span 2}.dialog-field label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}.dialog-field input,.dialog-field select{border:1px solid var(--line);border-radius:8px;padding:11px;background:#fffefa;outline-color:#9c7d5c;font-size:13px;color:var(--ink)}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.listing[hidden]{display:none}
-@media(max-width:820px){.wrap{width:min(100% - 36px,640px)}.nav{gap:16px}.nav a:nth-child(3){display:none}.hero{padding-top:48px}.search-box{grid-template-columns:1fr 1fr}.field:nth-child(2){border-right:0}.field:nth-child(3){border-top:1px solid var(--line)}.search-btn{grid-column:span 2;min-height:48px}.listings{grid-template-columns:repeat(2,1fr)}.trust-inner{flex-wrap:wrap}.trust-stats{width:100%;justify-content:space-between}.seller-box{padding:26px}.filters{display:none}}
-@media(max-width:560px){.wrap{width:calc(100% - 32px)}.topbar{height:64px}.brand{font-size:19px}.brand-mark{width:30px;height:30px}.nav{display:none}.nav-right{gap:8px}.sign{font-size:12px}.nav-right .btn{padding:10px 12px;font-size:11px}.hero{padding:43px 0 26px}.hero h1{font-size:43px;letter-spacing:-1.2px;max-width:390px}.hero p{font-size:13px;max-width:320px;margin-bottom:23px}.search-box{grid-template-columns:1fr;padding:7px;gap:0}.field{padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}.field:nth-child(2),.field:nth-child(3){border-top:0}.field:nth-child(3){border-bottom:0}.field label{margin-bottom:4px}.field select,.field input{font-size:13px}.search-btn{grid-column:auto;margin:6px 0 0;min-height:48px}.category-row{justify-content:flex-start;flex-wrap:nowrap;overflow:auto;width:calc(100% + 16px);padding:0 0 5px;margin-top:20px;scrollbar-width:none}.category-row::-webkit-scrollbar{display:none}.cat{white-space:nowrap;padding:9px 13px;font-size:11px}.section{padding:25px 0 50px}.section-top{margin-bottom:16px;align-items:center}.section h2{font-size:25px}.section-sub{font-size:11px}.listings{grid-template-columns:1fr;gap:12px}.listing{display:grid;grid-template-columns:38% 1fr;min-height:150px}.listing-visual{height:100%;min-height:150px;padding:10px}.visual-label{font-size:10px}.saved{width:27px;height:27px}.listing-body{padding:12px 12px 11px}.listing h3{font-size:13px;line-height:1.3}.details{font-size:10px;flex-wrap:wrap;gap:4px}.details span+span:before{margin-right:4px}.listing-foot{margin-top:10px;padding-top:9px}.price{font-size:19px}.time{font-size:9px}.trust{padding:32px 0}.trust-inner{gap:12px}.trust h2{font-size:23px}.trust-copy{font-size:11px}.trust-stats{gap:16px}.trust-stats strong{font-size:22px}.trust-stats span{font-size:9px}.seller{padding:34px 0}.seller-box{padding:22px 19px;display:block}.seller-box h2{font-size:22px}.seller-box p{line-height:1.55;margin-bottom:16px}.footer-inner{align-items:flex-start;gap:14px;flex-direction:column}.footer-links{gap:16px}.view-all{width:100%}}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <title>Lastminute — Make today happen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f7f5ef;
+        --white: #fffefa;
+        --ink: #27251f;
+        --muted: #77746b;
+        --brown: #805d3e;
+        --brown-dark: #5c422e;
+        --line: #e7e1d6;
+        --pale: #eee7dc;
+        --green: #466b50;
+        --shadow: 0 18px 48px rgba(66, 48, 29, 0.09);
+        --serif: "Playfair Display", Georgia, serif;
+        --sans: "DM Sans", Arial, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        width: min(1160px, calc(100% - 56px));
+        margin: auto;
+      }
+      .topbar {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(125, 103, 78, 0.12);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: -0.8px;
+      }
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        background: var(--brown);
+        color: #fff;
+        border-radius: 50%;
+      }
+      .brand-mark svg {
+        width: 17px;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #565248;
+      }
+      .nav a:hover {
+        color: var(--brown);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .sign {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .btn {
+        border: 0;
+        border-radius: 9px;
+        padding: 12px 17px;
+        font-weight: 600;
+        font-size: 13px;
+        transition:
+          transform 0.2s,
+          background 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn-dark {
+        background: var(--brown-dark);
+        color: #fff;
+      }
+      .btn-dark:hover {
+        background: #493421;
+      }
+      .btn-plain {
+        background: transparent;
+        color: var(--ink);
+      }
+      .hero {
+        padding: 62px 0 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero:before,
+      .hero:after {
+        content: "";
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        background: #ece4d8;
+        opacity: 0.6;
+        z-index: -1;
+      }
+      .hero:before {
+        left: -120px;
+        top: 15px;
+      }
+      .hero:after {
+        right: -135px;
+        bottom: -90px;
+        width: 300px;
+        height: 300px;
+      }
+      .hero h1 {
+        font: 600 clamp(44px, 6vw, 67px) / 1.07 var(--serif);
+        letter-spacing: -1.8px;
+        margin: 0 auto 14px;
+        max-width: 760px;
+      }
+      .hero h1 em {
+        color: var(--brown);
+        font-weight: 500;
+      }
+      .hero p {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 0 auto 31px;
+      }
+      .search-box {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 8px;
+        display: grid;
+        grid-template-columns: 1.2fr 1.2fr 1fr auto;
+        gap: 6px;
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        text-align: left;
+      }
+      .field {
+        padding: 10px 14px;
+        border-right: 1px solid var(--line);
+        min-width: 0;
+      }
+      .field label {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .field select,
+      .field input {
+        width: 100%;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .field select {
+        appearance: none;
+      }
+      .search-btn {
+        margin: 3px;
+        border-radius: 10px;
+        padding: 0 27px;
+        min-height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+      }
+      .search-btn svg {
+        width: 16px;
+      }
+      .category-row {
+        display: flex;
+        justify-content: center;
+        gap: 9px;
+        margin: 29px auto 0;
+        flex-wrap: wrap;
+      }
+      .cat {
+        border: 1px solid var(--line);
+        background: rgba(255, 254, 250, 0.62);
+        color: #5d594f;
+        padding: 10px 16px;
+        border-radius: 99px;
+        font-size: 12px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.2s;
+      }
+      .cat svg {
+        width: 15px;
+        height: 15px;
+      }
+      .cat.active,
+      .cat:hover {
+        background: var(--brown-dark);
+        border-color: var(--brown-dark);
+        color: white;
+      }
+      .section {
+        padding: 32px 0 76px;
+      }
+      .section-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 22px;
+      }
+      .section h2 {
+        font: 600 29px/1.15 var(--serif);
+        letter-spacing: -0.4px;
+        margin: 0 0 7px;
+      }
+      .section-sub {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .filters {
+        display: flex;
+        gap: 8px;
+      }
+      .filter {
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-size: 11px;
+        color: #625e54;
+      }
+      .filter.active {
+        color: var(--brown-dark);
+        border-color: #b6a18a;
+        background: #f0e9df;
+      }
+      .listings {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .listing {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        overflow: hidden;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .listing:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+      }
+      .listing-visual {
+        height: 148px;
+        padding: 14px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+      .listing-visual:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          0deg,
+          rgba(24, 22, 18, 0.56),
+          transparent 70%
+        );
+      }
+      .visual-flight {
+        background: linear-gradient(
+          150deg,
+          #d6c9b5 0%,
+          #e7ded0 42%,
+          #a8b1b2 43%,
+          #717c7f 100%
+        );
+      }
+      .visual-dinner {
+        background: linear-gradient(
+          135deg,
+          #b79876,
+          #dfd1bc 45%,
+          #846b56 46%,
+          #3e382f
+        );
+      }
+      .visual-hotel {
+        background: linear-gradient(
+          155deg,
+          #d6c5ad,
+          #b1b5a6 47%,
+          #796a57 48%,
+          #c0a17c
+        );
+      }
+      .visual-bus {
+        background: linear-gradient(
+          145deg,
+          #ded1be,
+          #9f9c8b 48%,
+          #6f7470 49%,
+          #c6a379
+        );
+      }
+      .visual-event {
+        background: linear-gradient(
+          135deg,
+          #d8c8ac,
+          #b69877 48%,
+          #635b4f 49%,
+          #9e856a
+        );
+      }
+      .visual-stay {
+        background: linear-gradient(
+          135deg,
+          #ddd1bd,
+          #abb1a1 50%,
+          #697063 51%,
+          #bea78a
+        );
+      }
+      .visual-label {
+        z-index: 1;
+        color: white;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      .saved {
+        z-index: 1;
+        background: rgba(255, 254, 250, 0.92);
+        border: 0;
+        width: 31px;
+        height: 31px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: #51483d;
+      }
+      .saved svg {
+        width: 15px;
+      }
+      .listing-body {
+        padding: 15px 16px 14px;
+      }
+      .source {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.065em;
+        font-size: 9px;
+        font-weight: 700;
+        color: var(--brown);
+        margin-bottom: 8px;
+      }
+      .source .dot {
+        width: 6px;
+        height: 6px;
+        background: var(--brown);
+        border-radius: 50%;
+      }
+      .source.individual {
+        color: var(--green);
+      }
+      .source.individual .dot {
+        background: var(--green);
+      }
+      .listing h3 {
+        font-size: 15px;
+        letter-spacing: -0.2px;
+        margin: 0 0 5px;
+      }
+      .details {
+        color: var(--muted);
+        font-size: 11px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .details span + span:before {
+        content: "·";
+        margin-right: 8px;
+        color: #bbb2a6;
+      }
+      .listing-foot {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        border-top: 1px solid #eee9e0;
+        margin-top: 14px;
+        padding-top: 12px;
+      }
+      .price {
+        font: 600 20px var(--serif);
+      }
+      .price small {
+        font: 400 10px var(--sans);
+        color: var(--muted);
+      }
+      .old-price {
+        font-size: 10px;
+        color: #9b958a;
+        text-decoration: line-through;
+        margin-left: 5px;
+      }
+      .time {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: #6f6a5f;
+        font-size: 10px;
+      }
+      .time svg {
+        width: 13px;
+        color: var(--brown);
+      }
+      .under {
+        display: flex;
+        justify-content: center;
+        margin-top: 24px;
+      }
+      .view-all {
+        background: transparent;
+        border: 1px solid #cfc4b4;
+        border-radius: 8px;
+        color: var(--brown-dark);
+        padding: 12px 21px;
+        font-weight: 600;
+        font-size: 12px;
+      }
+      .trust {
+        background: #eee8de;
+        padding: 43px 0;
+      }
+      .trust-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 36px;
+      }
+      .trust h2 {
+        font: 600 25px var(--serif);
+        margin: 0;
+        max-width: 260px;
+      }
+      .trust-copy {
+        color: #6f6a5f;
+        font-size: 12px;
+        line-height: 1.65;
+        max-width: 350px;
+      }
+      .trust-stats {
+        display: flex;
+        gap: 38px;
+      }
+      .trust-stats strong {
+        display: block;
+        font: 600 25px var(--serif);
+        color: var(--brown-dark);
+      }
+      .trust-stats span {
+        font-size: 10px;
+        color: #746d61;
+      }
+      .seller {
+        padding: 55px 0;
+      }
+      .seller-box {
+        border-radius: 16px;
+        background: var(--brown-dark);
+        color: #fff;
+        padding: 30px 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .seller-box h2 {
+        font: 600 25px var(--serif);
+        margin: 0 0 7px;
+      }
+      .seller-box p {
+        color: #ded2c3;
+        font-size: 12px;
+        margin: 0;
+      }
+      .seller-box .btn {
+        background: #f3ede3;
+        color: #493621;
+      }
+      .footer {
+        border-top: 1px solid var(--line);
+        padding: 24px 0 30px;
+        color: #827b70;
+        font-size: 11px;
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .footer-links {
+        display: flex;
+        gap: 21px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translate(-50%, 20px);
+        opacity: 0;
+        pointer-events: none;
+        background: #29261f;
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 9px;
+        font-size: 12px;
+        transition: 0.25s;
+        z-index: 10;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .mobile-menu {
+        display: none;
+      }
+      .dialog {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--white);
+        color: var(--ink);
+        padding: 0;
+        width: min(480px, calc(100% - 28px));
+        box-shadow: 0 26px 90px rgba(30, 25, 18, 0.28);
+      }
+      .dialog::backdrop {
+        background: rgba(35, 31, 25, 0.44);
+        backdrop-filter: blur(2px);
+      }
+      .dialog-inner {
+        padding: 26px;
+      }
+      .dialog h2 {
+        font: 600 27px var(--serif);
+        margin: 0 0 6px;
+      }
+      .dialog p {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin: 0 0 20px;
+      }
+      .dialog-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .dialog-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .dialog-field.full {
+        grid-column: span 2;
+      }
+      .dialog-field label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .dialog-field input,
+      .dialog-field select {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 11px;
+        background: #fffefa;
+        outline-color: #9c7d5c;
+        font-size: 13px;
+        color: var(--ink);
+      }
+      .dialog-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 20px;
+      }
+      .listing[hidden] {
+        display: none;
+      }
+      @media (max-width: 820px) {
+        .wrap {
+          width: min(100% - 36px, 640px);
+        }
+        .nav {
+          gap: 16px;
+        }
+        .nav a:nth-child(3) {
+          display: none;
+        }
+        .hero {
+          padding-top: 48px;
+        }
+        .search-box {
+          grid-template-columns: 1fr 1fr;
+        }
+        .field:nth-child(2) {
+          border-right: 0;
+        }
+        .field:nth-child(3) {
+          border-top: 1px solid var(--line);
+        }
+        .search-btn {
+          grid-column: span 2;
+          min-height: 48px;
+        }
+        .listings {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .trust-inner {
+          flex-wrap: wrap;
+        }
+        .trust-stats {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .seller-box {
+          padding: 26px;
+        }
+        .filters {
+          display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          width: calc(100% - 32px);
+        }
+        .topbar {
+          height: 64px;
+        }
+        .brand {
+          font-size: 19px;
+        }
+        .brand-mark {
+          width: 30px;
+          height: 30px;
+        }
+        .nav {
+          display: none;
+        }
+        .nav-right {
+          gap: 8px;
+        }
+        .sign {
+          font-size: 12px;
+        }
+        .nav-right .btn {
+          padding: 10px 12px;
+          font-size: 11px;
+        }
+        .hero {
+          padding: 43px 0 26px;
+        }
+        .hero h1 {
+          font-size: 43px;
+          letter-spacing: -1.2px;
+          max-width: 390px;
+        }
+        .hero p {
+          font-size: 13px;
+          max-width: 320px;
+          margin-bottom: 23px;
+        }
+        .search-box {
+          grid-template-columns: 1fr;
+          padding: 7px;
+          gap: 0;
+        }
+        .field {
+          padding: 10px 12px;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .field:nth-child(2),
+        .field:nth-child(3) {
+          border-top: 0;
+        }
+        .field:nth-child(3) {
+          border-bottom: 0;
+        }
+        .field label {
+          margin-bottom: 4px;
+        }
+        .field select,
+        .field input {
+          font-size: 13px;
+        }
+        .search-btn {
+          grid-column: auto;
+          margin: 6px 0 0;
+          min-height: 48px;
+        }
+        .category-row {
+          justify-content: flex-start;
+          flex-wrap: nowrap;
+          overflow: auto;
+          width: calc(100% + 16px);
+          padding: 0 0 5px;
+          margin-top: 20px;
+          scrollbar-width: none;
+        }
+        .category-row::-webkit-scrollbar {
+          display: none;
+        }
+        .cat {
+          white-space: nowrap;
+          padding: 9px 13px;
+          font-size: 11px;
+        }
+        .section {
+          padding: 25px 0 50px;
+        }
+        .section-top {
+          margin-bottom: 16px;
+          align-items: center;
+        }
+        .section h2 {
+          font-size: 25px;
+        }
+        .section-sub {
+          font-size: 11px;
+        }
+        .listings {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .listing {
+          display: grid;
+          grid-template-columns: 38% 1fr;
+          min-height: 150px;
+        }
+        .listing-visual {
+          height: 100%;
+          min-height: 150px;
+          padding: 10px;
+        }
+        .visual-label {
+          font-size: 10px;
+        }
+        .saved {
+          width: 27px;
+          height: 27px;
+        }
+        .listing-body {
+          padding: 12px 12px 11px;
+        }
+        .listing h3 {
+          font-size: 13px;
+          line-height: 1.3;
+        }
+        .details {
+          font-size: 10px;
+          flex-wrap: wrap;
+          gap: 4px;
+        }
+        .details span + span:before {
+          margin-right: 4px;
+        }
+        .listing-foot {
+          margin-top: 10px;
+          padding-top: 9px;
+        }
+        .price {
+          font-size: 19px;
+        }
+        .time {
+          font-size: 9px;
+        }
+        .trust {
+          padding: 32px 0;
+        }
+        .trust-inner {
+          gap: 12px;
+        }
+        .trust h2 {
+          font-size: 23px;
+        }
+        .trust-copy {
+          font-size: 11px;
+        }
+        .trust-stats {
+          gap: 16px;
+        }
+        .trust-stats strong {
+          font-size: 22px;
+        }
+        .trust-stats span {
+          font-size: 9px;
+        }
+        .seller {
+          padding: 34px 0;
+        }
+        .seller-box {
+          padding: 22px 19px;
+          display: block;
+        }
+        .seller-box h2 {
+          font-size: 22px;
+        }
+        .seller-box p {
+          line-height: 1.55;
+          margin-bottom: 16px;
+        }
+        .footer-inner {
+          align-items: flex-start;
+          gap: 14px;
+          flex-direction: column;
+        }
+        .footer-links {
+          gap: 16px;
+        }
+        .view-all {
+          width: 100%;
+        }
+      }
 
-:focus-visible{outline:3px solid #9a704a!important;outline-offset:3px}.field select:focus,.field input:focus{outline:0;box-shadow:0 2px 0 #9a704a}.search-box{grid-template-columns:1fr .8fr .8fr .7fr auto}.search-box.route-mode{grid-template-columns:1fr 1fr .8fr .8fr .7fr auto}.route-field[hidden],#placeField[hidden]{display:none}.field:nth-child(3){border-right:1px solid var(--line)}.field:nth-child(4){border-right:0}.sample-note{margin:-9px 0 16px;color:var(--muted);font-size:11px}.offer-details{border:0;background:none;color:var(--brown-dark);font-size:11px;font-weight:700;padding:10px 0 0;margin-top:10px;border-top:1px solid #eee9e0;text-align:left;width:100%}.offer-details:hover{text-decoration:underline}.footer-help{background:none;border:0;padding:0;color:inherit;font-size:inherit;font-family:inherit;text-decoration:underline;text-underline-offset:3px}.menu-toggle{display:none;background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);font-weight:600;font-size:12px}.filters{flex-wrap:wrap}.filter{min-height:38px}.filter[hidden]{display:none}.search-btn{white-space:nowrap}.listing h3{min-height:2.5em}.dialog .dialog-inner{max-height:80vh;overflow:auto}.dialog-field input:focus-visible,.dialog-field select:focus-visible{outline:3px solid #9a704a;outline-offset:2px}
-@media(max-width:820px){.search-box{grid-template-columns:1fr 1fr}.search-box.route-mode{grid-template-columns:1fr 1fr}.field:nth-child(2){border-right:0}.field:nth-child(3){border-top:1px solid var(--line);border-right:1px solid var(--line)}.field:nth-child(4){border-top:1px solid var(--line)}.search-btn{grid-column:span 2}.filters{display:flex;gap:6px}.filter{padding:8px 9px;font-size:10px}}
-@media(max-width:560px){.search-box.route-mode{grid-template-columns:1fr}.topbar{position:relative}.menu-toggle{display:block}.nav{display:none}.nav.open{display:flex;position:absolute;z-index:20;top:58px;right:0;flex-direction:column;align-items:stretch;gap:0;min-width:190px;padding:6px;background:var(--white);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}.nav.open a{display:block;padding:12px}.nav.open a:nth-child(3){display:block}.search-box{grid-template-columns:1fr}.field{border-right:0!important;border-bottom:1px solid var(--line)}.field:nth-child(2),.field:nth-child(3),.field:nth-child(4){border-top:0}.field:nth-child(4){border-bottom:0}.search-btn{grid-column:auto}.filters{max-width:100%;gap:5px}.filter{font-size:9px;padding:7px 8px;min-height:34px}.sample-note{line-height:1.45}.offer-details{font-size:10px}.dialog-grid{grid-template-columns:1fr}.dialog-field.full{grid-column:auto}}
-</style></head>
-<body><header class="wrap topbar"><a class="brand" href="#"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13.5 12 4l8 9.5M6 12v8h12v-8M10 20v-5h4v5"/></svg></span>lastminute</a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button><nav class="nav" id="mainNav"><a href="#discover">Explore</a><a href="#how">How it works</a><a href="#sell">For sellers</a></nav><div class="nav-right"><button class="btn btn-plain sign" id="signin">Sign in</button><a class="btn btn-dark" href="#sell">List a spot</a></div></header>
-<main><section class="wrap hero"><h1>Make <em>today</em><br>happen.</h1><p>Great plans don't need a long runway.<br>Find your next flight, table, stay, or bus ride at the last minute.</p><form class="search-box" id="searchForm" aria-label="Search last-minute plans">
-<div class="field" id="placeField"><label id="whereLabel" for="destination">Where to?</label><input id="destination" placeholder="City, venue, or experience" autocomplete="off"></div><div class="field route-field" id="originField" hidden><label for="origin">From</label><input id="origin" placeholder="City or airport" autocomplete="off"></div><div class="field route-field" id="destinationField" hidden><label for="destinationRoute">To</label><input id="destinationRoute" placeholder="City or airport" autocomplete="off"></div>
-<div class="field"><label for="when">When</label><select id="when"><option value="today">Anytime today</option><option value="3">Within 3 hours</option><option value="6">Within 6 hours</option><option value="tonight">Tonight</option><option value="tomorrow">Tomorrow</option></select></div>
-<div class="field"><label for="category">I'm looking for</label><select id="category"><option value="all">Anything</option><option value="flight">Flights</option><option value="dining">Dining</option><option value="stay">Stays</option><option value="bus">Bus tickets</option></select></div>
-<div class="field"><label id="partyLabel" for="party">Party size</label><select id="party"><option value="1" selected>1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option></select></div>
-<button class="btn btn-dark search-btn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>Find a plan</button></form><div class="category-row" role="group" aria-label="Browse by category"><button class="cat active" data-category="all" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Everything</button><button class="cat" data-category="flight" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 11 18-5-7 15-3-7-8-3Z"/><path d="m11 14 4-4"/></svg>Flights</button><button class="cat" data-category="dining" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3v7M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3v18M17 3c3 2 4 5 0 9"/></svg>Dining</button><button class="cat" data-category="stay" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 20V5m0 10h18v5M3 10h18v5M6 10V7h5a3 3 0 0 1 3 3"/><path d="M18 10V7h2v3"/></svg>Stays</button><button class="cat" data-category="bus" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 12h16M8 18l-2 3m10-3 2 3M8 7h.01M16 7h.01"/></svg>Bus tickets</button></div></section>
-<section class="wrap section" id="discover"><div class="section-top"><div><h2>Good things, happening soon</h2><p class="section-sub" id="resultText" role="status" aria-live="polite" tabindex="-1">Sample offers only. Availability is not live.</p></div><div class="filters" aria-label="Filter by seller"><button class="filter active" data-source="all" aria-pressed="true">All sellers</button><button class="filter" data-source="official" aria-pressed="false">Official</button><button class="filter" data-source="individual" aria-pressed="false">Individuals</button><button class="filter reset" id="resetFilters" hidden>Clear filters</button></div></div><p class="sample-note">Sample listings for this preview · Prices in SGD · Totals and availability are illustrative; fees may apply.</p><div class="listings" id="listings">
-<article class="listing" data-category="flight" data-source="official" data-search="singapore bali flight getaway airport sin dps scoot" data-hours="2" data-day="today" data-slot="evening" data-capacity="4"><div class="listing-visual visual-flight"><span class="visual-label">Singapore → Bali</span><button class="saved" aria-label="Save flight" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></button></div><div class="listing-body"><div class="source"><i class="dot"></i>Official · Scoot</div><h3>A little Bali, a lot sooner</h3><div class="details"><span>SIN → DPS · 1 seat</span><span>Today · 6:40 PM · fare rules not shown</span></div><div class="listing-foot"><div><span class="price">S$89</span></div><span class="time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Leaves in 2h</span></div><button class="offer-details" type="button">View offer details</button></div></article>
-<article class="listing" data-category="dining" data-source="individual" data-search="dinner restaurant table ember house singapore seat" data-hours="3" data-day="today" data-slot="evening" data-capacity="2"><div class="listing-visual visual-dinner"><span class="visual-label">Ember House · Singapore</span><button class="saved" aria-label="Save table" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></button></div><div class="listing-body"><div class="source individual"><i class="dot"></i>Community · Mei L.</div><h3>Two seats at the chef's counter</h3><div class="details"><span>2 guests · 7:30 PM</span><span>Transfer unconfirmed · deposit terms unknown</span></div><div class="listing-foot"><div><span class="price">S$24</span></div><span class="time">2 seats available</span></div><button class="offer-details" type="button">View offer details</button></div></article>
-<article class="listing" data-category="stay" data-source="official" data-search="hotel stay room arts district quiet room singapore linden" data-hours="5" data-day="today" data-slot="evening" data-capacity="2"><div class="listing-visual visual-hotel"><span class="visual-label">The Linden · Arts District</span><button class="saved" aria-label="Save room" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></button></div><div class="listing-body"><div class="source"><i class="dot"></i>Official · The Linden</div><h3>One last room with your name on it</h3><div class="details"><span>1 night · Queen · 2 guests</span><span>Check-in today · fees and cancellation unknown</span></div><div class="listing-foot"><div><span class="price">S$112</span></div><span class="time">1 room left</span></div><button class="offer-details" type="button">View offer details</button></div></article>
-<article class="listing" data-category="bus" data-source="individual" data-search="bus ticket johor bahru malaysia tonight coach seat singapore" data-hours="4" data-day="today" data-slot="evening" data-capacity="1"><div class="listing-visual visual-bus"><span class="visual-label">Singapore → Johor Bahru</span><button class="saved" aria-label="Save ticket" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></button></div><div class="listing-body"><div class="source individual"><i class="dot"></i>Community · Daniel T.</div><h3>Cross the border before bedtime</h3><div class="details"><span>Coach · 1 seat</span><span>Today · 8:15 PM · operator and transfer unconfirmed</span></div><div class="listing-foot"><div><span class="price">S$9</span></div><span class="time">Leaves in 4h</span></div><button class="offer-details" type="button">View offer details</button></div></article>
-<article class="listing" data-category="dining" data-source="official" data-search="dinner restaurant osteria luca singapore reservation table" data-hours="1" data-day="today" data-slot="evening" data-capacity="2"><div class="listing-visual visual-event"><span class="visual-label">Osteria Luca · Tanjong Pagar</span><button class="saved" aria-label="Save table" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></button></div><div class="listing-body"><div class="source"><i class="dot"></i>Official · Osteria Luca</div><h3>A table opened up for two</h3><div class="details"><span>2 guests · 6:45 PM</span><span>Transfer unconfirmed · deposit terms unknown</span></div><div class="listing-foot"><div><span class="price">S$18</span></div><span class="time">Just released</span></div><button class="offer-details" type="button">View offer details</button></div></article>
-<article class="listing" data-category="stay" data-source="individual" data-search="hotel stay apartment marina bay room tonight seller" data-hours="6" data-day="today" data-slot="evening" data-capacity="2"><div class="listing-visual visual-stay"><span class="visual-label">Marina Bay · Singapore</span><button class="saved" aria-label="Save room" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></button></div><div class="listing-body"><div class="source individual"><i class="dot"></i>Community · Amira K.</div><h3>My city-view room, yours tonight</h3><div class="details"><span>1 night · King · 2 guests</span><span>Check-in 5 PM · fees and transfer unknown</span></div><div class="listing-foot"><div><span class="price">S$96</span></div><span class="time">Available tonight</span></div><button class="offer-details" type="button">View offer details</button></div></article>
-</div><div class="under"><button class="view-all" id="editSearch">Edit your search</button></div></section>
-<section class="trust" id="how"><div class="wrap trust-inner"><h2>Know what’s confirmed.</h2><p class="trust-copy">This preview uses sample offers. No provider inventory, seller checks, payments, or booking confirmations are connected. A real offer should show transfer eligibility, seller verification, total price, and cancellation terms before payment.</p><div class="trust-stats"><div><strong>Sample</strong><span>Illustrative listings</span></div><div><strong>Not live</strong><span>Availability is not confirmed</span></div><div><strong>Preview</strong><span>Checkout is not connected</span></div></div></div></section>
-<section class="wrap seller" id="sell"><div class="seller-box"><div><h2>Plans changed? Pass it on.</h2><p>List your spare seat, ticket, room, or reservation in a few taps.</p></div><button class="btn" id="sellBtn">List your spot <span aria-hidden="true">→</span></button></div></section></main>
-<dialog class="dialog" id="offerDialog"><div class="dialog-inner"><h2 id="offerTitle">Offer details</h2><p id="offerCopy"></p><div class="dialog-actions"><button class="btn btn-dark" id="closeOffer" type="button">Close</button></div></div></dialog><dialog class="dialog" id="helpDialog"><div class="dialog-inner"><h2>Help & safety</h2><p>This is a visual preview with sample inventory. No booking, payment, identity verification, or transfer check is performed. Before a real booking, confirm the provider or seller, transfer permission, complete price, and cancellation terms.</p><div class="dialog-actions"><button class="btn btn-dark" id="closeHelp" type="button">Got it</button></div></div></dialog><dialog class="dialog" id="sellerDialog"><form id="sellerForm" class="dialog-inner"><h2>List your spot</h2><p>Preview only: this creates a temporary card in this browser. It does not publish an offer or confirm transfer rights.</p><div class="dialog-grid"><div class="dialog-field"><label for="sellType">What are you selling?</label><select id="sellType" required><option value="flight">Flight ticket</option><option value="dining">Restaurant reservation</option><option value="stay">Hotel room</option><option value="bus">Bus ticket</option></select></div><div class="dialog-field"><label for="sellPrice">Price (SGD)</label><input id="sellPrice" type="number" min="1" step="0.01" placeholder="25" required></div><div class="dialog-field"><label for="sellTransfer">Transfer status</label><select id="sellTransfer" required><option value="">Choose status</option><option value="Allowed">Allowed by provider</option><option value="Pending">Awaiting confirmation</option><option value="Not allowed">Not allowed</option></select></div><div class="dialog-field full"><label for="sellTitle">Listing title</label><input id="sellTitle" maxlength="56" placeholder="Two seats for dinner tonight" required></div><div class="dialog-field"><label for="sellPlace">Location / route</label><input id="sellPlace" placeholder="Singapore" required></div><div class="dialog-field"><label for="sellTime">Date and time</label><input id="sellTime" type="datetime-local" required></div></div><div class="dialog-actions"><button class="btn btn-plain" type="button" id="cancelListing">Cancel</button><button class="btn btn-dark" type="submit">Add preview listing</button></div></form></dialog>
-<footer class="wrap footer"><div class="footer-inner"><span>© 2026 Lastminute. Make today happen.</span><div class="footer-links"><a href="#how">How it works</a><a href="#sell">Become a seller</a><button class="footer-help" id="helpBtn" type="button">Help & safety</button></div></div></footer><div class="toast" id="toast" role="status"></div>
-<script>
-const $=selector=>document.querySelector(selector),$$=selector=>[...document.querySelectorAll(selector)];
-const toast=$('#toast');let toastTimer;
-function say(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3000)}
-let selectedCategory='all',selectedSource='all',queryTokens=[],selectedWhen='today',partySize=1;
-const cards=$$('.listing');
-function updateSearchLabels(){const type=$('#category').value;const route=type==='flight'||type==='bus';const wasRoute=$('#searchForm').classList.contains('route-mode');if(route!==wasRoute){if(route)$('#destination').value='';else{$('#origin').value='';$('#destinationRoute').value=''}}$('#searchForm').classList.toggle('route-mode',route);$('#placeField').hidden=route;$('#originField').hidden=!route;$('#destinationField').hidden=!route;$('#origin').placeholder=type==='flight'?'Origin city or airport':'Departing from';$('#destinationRoute').placeholder=type==='flight'?'Arrival city or airport':'Traveling to';$('#whereLabel').textContent=type==='dining'?'Restaurant or area':type==='stay'?'Area or hotel':'Where to?';$('#destination').placeholder=type==='dining'?'Venue or neighborhood':'City, venue, or experience';$('#partyLabel').textContent=type==='flight'?'Travelers':type==='bus'?'Passengers':type==='stay'?'Guests':'Party size';$('#party').options[0].text=type==='dining'?'1 guest':'1 person';for(let i=1;i<$('#party').options.length;i++)$('#party').options[i].text=type==='dining'?`${i+1} guests`:`${i+1} people`}
-function currentFilterActive(){return selectedCategory!=='all'||selectedSource!=='all'||queryTokens.length>0||selectedWhen!=='today'||partySize!==1}
-function filterCards(){let shown=0;for(const card of cards){const q=card.dataset.search||'';const hours=Number(card.dataset.hours||999);const day=card.dataset.day||'today';const capacity=Number(card.dataset.capacity||1);let timeMatch=selectedWhen==='today'?day==='today':selectedWhen==='tomorrow'?day==='tomorrow':selectedWhen==='tonight'?card.dataset.slot==='evening':day==='today'&&hours<=Number(selectedWhen);const visible=(selectedCategory==='all'||card.dataset.category===selectedCategory)&&(selectedSource==='all'||card.dataset.source===selectedSource)&&(!queryTokens.length||queryTokens.every(token=>q.includes(token)))&&timeMatch&&capacity>=partySize;card.hidden=!visible;if(visible)shown++}const status=$('#resultText');status.textContent=shown?`${shown} ${shown===1?'offer':'offers'} match your search.`:'No sample offers match those details. Try another time, location, or party size.';$('#resetFilters').hidden=!currentFilterActive()}
-function setCategory(value){selectedCategory=value;$('#category').value=value;$$('.cat').forEach(button=>{const active=button.dataset.category===value;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});updateSearchLabels()}
-$$('.cat').forEach(button=>button.addEventListener('click',()=>{setCategory(button.dataset.category);filterCards()}));
-$$('.filter[data-source]').forEach(button=>button.addEventListener('click',()=>{selectedSource=button.dataset.source;$$('.filter[data-source]').forEach(item=>{const active=item.dataset.source===selectedSource;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active))});filterCards()}));
-$('#category').addEventListener('change',event=>setCategory(event.target.value));
-$('#when').addEventListener('change',event=>{selectedWhen=event.target.value});$('#party').addEventListener('change',event=>{partySize=Number(event.target.value)});
-$('#searchForm').addEventListener('submit',event=>{event.preventDefault();selectedCategory=$('#category').value;selectedWhen=$('#when').value;partySize=Number($('#party').value);queryTokens=($('#origin').value+' '+$('#destinationRoute').value+' '+$('#destination').value).trim().toLowerCase().split(/\s+/).filter(Boolean);setCategory(selectedCategory);filterCards();$('#discover').scrollIntoView({behavior:'smooth'});$('#resultText').focus()});
-$('#resetFilters').addEventListener('click',()=>{selectedSource='all';selectedWhen='today';partySize=1;queryTokens=[];$('#destination').value='';$('#origin').value='';$('#destinationRoute').value='';$('#when').value='today';$('#party').value='1';$$('.filter[data-source]').forEach(button=>{const active=button.dataset.source==='all';button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});setCategory('all');filterCards()});
-function openOffer(button){const card=button.closest('.listing');const name=card.querySelector('h3').textContent;const source=card.querySelector('.source').textContent.trim();const details=[...card.querySelectorAll('.details span')].map(x=>x.textContent).join(' · ');const price=card.querySelector('.price')?.textContent||'Price unavailable';const individual=card.dataset.source==='individual';$('#offerTitle').textContent=name;$('#offerCopy').textContent=`${source}. ${details}. ${price}. This is a sample offer; live availability and checkout are not connected.${individual?' Seller identity and transfer eligibility have not been verified in this preview. Confirm transfer permission, total price, and cancellation terms before any real booking.':' Provider inventory and final terms are not connected in this preview.'}`;$('#offerDialog').showModal()}
-$$('.offer-details').forEach(button=>button.addEventListener('click',()=>openOffer(button)));
-$$('.saved').forEach(button=>button.addEventListener('click',()=>{const saved=button.classList.toggle('is-saved');button.setAttribute('aria-pressed',String(saved));button.style.color=saved?'#a05245':'';say(saved?'Saved in this preview.':'Removed from your saved list.')}));
-const sellerDialog=$('#sellerDialog');$('#sellBtn').addEventListener('click',()=>sellerDialog.showModal());$('#cancelListing').addEventListener('click',()=>sellerDialog.close());
-$('#sellerForm').addEventListener('submit',event=>{event.preventDefault();const kind=$('#sellType').value,title=$('#sellTitle').value.trim(),place=$('#sellPlace').value.trim(),whenValue=$('#sellTime').value,whenDate=new Date(whenValue),when=whenDate.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}),price=$('#sellPrice').value,transfer=$('#sellTransfer').value;if(transfer==='Not allowed'){say('This offer cannot be listed unless the provider allows transfers.');return}const article=document.createElement('article');article.className='listing';article.dataset.category=kind;article.dataset.source='individual';article.dataset.search=`${title} ${place} ${kind}`.toLowerCase();const hoursUntil=Math.max(0,(whenDate.getTime()-Date.now())/3600000);article.dataset.hours=String(hoursUntil);const today=new Date();article.dataset.day=whenDate.toDateString()===today.toDateString()?'today':new Date(today.getFullYear(),today.getMonth(),today.getDate()+1).toDateString()===whenDate.toDateString()?'tomorrow':'later';article.dataset.slot=whenDate.getHours()>=17?'evening':'day';article.dataset.capacity='4';const visual=document.createElement('div');visual.className=`listing-visual visual-${kind}`;const label=document.createElement('span');label.className='visual-label';label.textContent=place;visual.append(label);const body=document.createElement('div');body.className='listing-body';const source=document.createElement('div');source.className='source individual';source.innerHTML='<i class="dot"></i>Community · Preview listing';const heading=document.createElement('h3');heading.textContent=title;const details=document.createElement('div');details.className='details';const detailA=document.createElement('span');detailA.textContent=kind==='dining'?'Reservation':kind==='stay'?'Room':'Ticket';const detailB=document.createElement('span');detailB.textContent=`${when} · Transfer ${transfer.toLowerCase()}`;details.append(detailA,detailB);const foot=document.createElement('div');foot.className='listing-foot';const priceBox=document.createElement('div');const amount=document.createElement('span');amount.className='price';amount.textContent=`S$${price}`;priceBox.append(amount);const availability=document.createElement('span');availability.className='time';availability.textContent='Sample · not bookable';foot.append(priceBox,availability);const detailButton=document.createElement('button');detailButton.className='offer-details';detailButton.type='button';detailButton.textContent='View offer details';detailButton.addEventListener('click',()=>openOffer(detailButton));body.append(source,heading,details,foot,detailButton);article.append(visual,body);$('#listings').prepend(article);cards.unshift(article);sellerDialog.close();event.target.reset();selectedSource='all';selectedWhen='today';partySize=1;queryTokens=[];$('#destination').value='';$('#origin').value='';$('#destinationRoute').value='';$('#when').value='today';$('#party').value='1';$$('.filter[data-source]').forEach(button=>{const active=button.dataset.source==='all';button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});setCategory('all');filterCards();$('#discover').scrollIntoView({behavior:'smooth'});say('Preview listing added. It has not been published.');});
-$('#signin').addEventListener('click',()=>say('Sign-in is not connected in this preview.'));
-$('#editSearch').addEventListener('click',()=>{$('#searchForm').scrollIntoView({behavior:'smooth',block:'center'});$('#destination').focus()});
-$('#closeOffer').addEventListener('click',()=>$('#offerDialog').close());
-$('#helpBtn').addEventListener('click',()=>$('#helpDialog').showModal());$('#closeHelp').addEventListener('click',()=>$('#helpDialog').close());
-const menuToggle=$('#menuToggle'),mainNav=$('#mainNav');menuToggle.addEventListener('click',()=>{const expanded=menuToggle.getAttribute('aria-expanded')==='true';menuToggle.setAttribute('aria-expanded',String(!expanded));mainNav.classList.toggle('open',!expanded)});mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menuToggle.setAttribute('aria-expanded','false');mainNav.classList.remove('open')}));
-const minDate=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);$('#sellTime').min=minDate;updateSearchLabels();filterCards();
-</script></body></html>
+      :focus-visible {
+        outline: 3px solid #9a704a;
+        outline-offset: 3px;
+      }
+      .field select:focus,
+      .field input:focus {
+        outline: 0;
+        box-shadow: 0 2px 0 #9a704a;
+      }
+      .field:nth-child(3) {
+        border-right: 1px solid var(--line);
+      }
+      .field:nth-child(4) {
+        border-right: 0;
+      }
+      .search-box {
+        grid-template-columns: 1fr 0.8fr 0.8fr 0.7fr auto;
+      }
+      .search-box.route-mode {
+        grid-template-columns: 1fr 1fr 0.8fr 0.8fr 0.7fr auto;
+      }
+      .route-field[hidden],
+      #placeField[hidden] {
+        display: none;
+      }
+      .sample-note {
+        margin: -9px 0 16px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .offer-details {
+        border: 0;
+        border-top: 1px solid #eee9e0;
+        background: none;
+        color: var(--brown-dark);
+        font-size: 11px;
+        font-weight: 700;
+        margin-top: 10px;
+        padding: 10px 0 0;
+        text-align: left;
+        width: 100%;
+      }
+      .offer-details:hover {
+        text-decoration: underline;
+      }
+      .footer-help {
+        background: none;
+        border: 0;
+        color: inherit;
+        font: inherit;
+        padding: 0;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .menu-toggle {
+        display: none;
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px;
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 12px;
+      }
+      .filters {
+        flex-wrap: wrap;
+      }
+      .filter {
+        min-height: 38px;
+      }
+      .filter[hidden] {
+        display: none;
+      }
+      .search-btn {
+        white-space: nowrap;
+      }
+      .listing h3 {
+        min-height: 2.5em;
+      }
+      .dialog .dialog-inner {
+        max-height: 80vh;
+        overflow: auto;
+      }
+      .dialog-field input:focus-visible,
+      .dialog-field select:focus-visible {
+        outline: 3px solid #9a704a;
+        outline-offset: 2px;
+      }
+      @media (max-width: 820px) {
+        .search-box {
+          grid-template-columns: 1fr 1fr;
+        }
+        .search-box.route-mode {
+          grid-template-columns: 1fr 1fr;
+        }
+        .field:nth-child(2) {
+          border-right: 0;
+        }
+        .field:nth-child(3) {
+          border-top: 1px solid var(--line);
+          border-right: 1px solid var(--line);
+        }
+        .field:nth-child(4) {
+          border-top: 1px solid var(--line);
+        }
+        .search-btn {
+          grid-column: span 2;
+        }
+        .filters {
+          display: flex;
+          gap: 6px;
+        }
+        .filter {
+          padding: 8px 9px;
+          font-size: 10px;
+        }
+      }
+      @media (max-width: 560px) {
+        .search-box.route-mode {
+          grid-template-columns: 1fr;
+        }
+        .topbar {
+          position: relative;
+        }
+        .menu-toggle {
+          display: block;
+        }
+        .nav {
+          display: none;
+        }
+        .nav.open {
+          display: flex;
+          position: absolute;
+          z-index: 20;
+          top: 58px;
+          right: 0;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          min-width: 190px;
+          padding: 6px;
+          background: var(--white);
+          border: 1px solid var(--line);
+          border-radius: 10px;
+          box-shadow: var(--shadow);
+        }
+        .nav.open a {
+          display: block;
+          padding: 12px;
+        }
+        .nav.open a:nth-child(3) {
+          display: block;
+        }
+        .search-box {
+          grid-template-columns: 1fr;
+        }
+        .field {
+          border-right: 0 !important;
+          border-bottom: 1px solid var(--line);
+        }
+        .field:nth-child(2),
+        .field:nth-child(3),
+        .field:nth-child(4) {
+          border-top: 0;
+        }
+        .field:nth-child(4) {
+          border-bottom: 0;
+        }
+        .search-btn {
+          grid-column: auto;
+        }
+        .filters {
+          max-width: 100%;
+          gap: 5px;
+        }
+        .filter {
+          font-size: 9px;
+          padding: 7px 8px;
+          min-height: 34px;
+        }
+        .sample-note {
+          line-height: 1.45;
+        }
+        .offer-details {
+          font-size: 10px;
+        }
+        .dialog-grid {
+          grid-template-columns: 1fr;
+        }
+        .dialog-field.full {
+          grid-column: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap topbar">
+      <a class="brand" href="#"
+        ><span class="brand-mark"
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M4 13.5 12 4l8 9.5M6 12v8h12v-8M10 20v-5h4v5"
+            /></svg></span
+        >lastminute</a
+      ><button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        Menu
+      </button>
+      <nav class="nav" id="mainNav">
+        <a href="#discover">Explore</a><a href="#how">How it works</a
+        ><a href="#sell">For sellers</a>
+      </nav>
+      <div class="nav-right">
+        <button class="btn btn-plain sign" id="signin">Sign in</button
+        ><a class="btn btn-dark" href="#sell">List a spot</a>
+      </div>
+    </header>
+    <main>
+      <section class="wrap hero">
+        <h1>Make <em>today</em><br />happen.</h1>
+        <p>
+          Great plans don't need a long runway.<br />Find your next flight,
+          table, stay, or bus ride at the last minute.
+        </p>
+        <form
+          class="search-box"
+          id="searchForm"
+          aria-label="Search last-minute plans"
+        >
+          <div class="field" id="placeField">
+            <label id="whereLabel" for="destination">Where to?</label
+            ><input
+              id="destination"
+              placeholder="City, venue, or experience"
+              autocomplete="off"
+            />
+          </div>
+          <div class="field route-field" id="originField" hidden>
+            <label for="origin">From</label
+            ><input
+              id="origin"
+              placeholder="City or airport"
+              autocomplete="off"
+            />
+          </div>
+          <div class="field route-field" id="destinationField" hidden>
+            <label for="destinationRoute">To</label
+            ><input
+              id="destinationRoute"
+              placeholder="City or airport"
+              autocomplete="off"
+            />
+          </div>
+          <div class="field">
+            <label for="when">When</label
+            ><select id="when">
+              <option value="today">Anytime today</option>
+              <option value="3">Within 3 hours</option>
+              <option value="6">Within 6 hours</option>
+              <option value="tonight">Tonight</option>
+              <option value="tomorrow">Tomorrow</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="category">I'm looking for</label
+            ><select id="category">
+              <option value="all">Anything</option>
+              <option value="flight">Flights</option>
+              <option value="dining">Dining</option>
+              <option value="stay">Stays</option>
+              <option value="bus">Bus tickets</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="partyLabel" for="party">Party size</label
+            ><select id="party">
+              <option value="1" selected>1 person</option>
+              <option value="2">2 people</option>
+              <option value="3">3 people</option>
+              <option value="4">4 people</option>
+            </select>
+          </div>
+          <button class="btn btn-dark search-btn" type="submit">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="10.8" cy="10.8" r="6.8" />
+              <path d="m16 16 5 5" /></svg
+            >Find a plan
+          </button>
+        </form>
+        <div class="category-row" role="group" aria-label="Browse by category">
+          <button class="cat active" data-category="all" aria-pressed="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" /></svg
+            >Everything</button
+          ><button class="cat" data-category="flight" aria-pressed="false">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="m3 11 18-5-7 15-3-7-8-3Z" />
+              <path d="m11 14 4-4" /></svg
+            >Flights</button
+          ><button class="cat" data-category="dining" aria-pressed="false">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path
+                d="M7 3v7M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3v18M17 3c3 2 4 5 0 9"
+              /></svg
+            >Dining</button
+          ><button class="cat" data-category="stay" aria-pressed="false">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path d="M3 20V5m0 10h18v5M3 10h18v5M6 10V7h5a3 3 0 0 1 3 3" />
+              <path d="M18 10V7h2v3" /></svg
+            >Stays</button
+          ><button class="cat" data-category="bus" aria-pressed="false">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <rect x="4" y="3" width="16" height="15" rx="3" />
+              <path d="M4 12h16M8 18l-2 3m10-3 2 3M8 7h.01M16 7h.01" /></svg
+            >Bus tickets
+          </button>
+        </div>
+      </section>
+      <section class="wrap section" id="discover">
+        <div class="section-top">
+          <div>
+            <h2>Good things, happening soon</h2>
+            <p
+              class="section-sub"
+              id="resultText"
+              role="status"
+              aria-live="polite"
+              tabindex="-1"
+            >
+              Sample offers only. Availability is not live.
+            </p>
+          </div>
+          <div class="filters" aria-label="Filter by seller">
+            <button class="filter active" data-source="all" aria-pressed="true">
+              All sellers</button
+            ><button class="filter" data-source="official" aria-pressed="false">
+              Official</button
+            ><button
+              class="filter"
+              data-source="individual"
+              aria-pressed="false"
+            >
+              Individuals</button
+            ><button class="filter reset" id="resetFilters" hidden>
+              Clear filters
+            </button>
+          </div>
+        </div>
+        <p class="sample-note">
+          Sample listings for this preview · Prices in SGD · Totals and
+          availability are illustrative; fees may apply.
+        </p>
+        <div class="listings" id="listings">
+          <article
+            class="listing"
+            data-category="flight"
+            data-source="official"
+            data-search="singapore bali flight getaway airport sin dps scoot"
+            data-hours="2"
+            data-day="today"
+            data-slot="evening"
+            data-capacity="4"
+          >
+            <div class="listing-visual visual-flight">
+              <span class="visual-label">Singapore → Bali</span
+              ><button
+                class="saved"
+                aria-label="Save flight"
+                aria-pressed="false"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="listing-body">
+              <div class="source"><i class="dot"></i>Official · Scoot</div>
+              <h3>A little Bali, a lot sooner</h3>
+              <div class="details">
+                <span>SIN → DPS · 1 seat</span
+                ><span>Today · 6:40 PM · fare rules not shown</span>
+              </div>
+              <div class="listing-foot">
+                <div><span class="price">S$89</span></div>
+                <span class="time"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" /></svg
+                  >Leaves in 2h</span
+                >
+              </div>
+              <button class="offer-details" type="button">
+                View offer details
+              </button>
+            </div>
+          </article>
+          <article
+            class="listing"
+            data-category="dining"
+            data-source="individual"
+            data-search="dinner restaurant table ember house singapore seat"
+            data-hours="3"
+            data-day="today"
+            data-slot="evening"
+            data-capacity="2"
+          >
+            <div class="listing-visual visual-dinner">
+              <span class="visual-label">Ember House · Singapore</span
+              ><button
+                class="saved"
+                aria-label="Save table"
+                aria-pressed="false"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="listing-body">
+              <div class="source individual">
+                <i class="dot"></i>Community · Mei L.
+              </div>
+              <h3>Two seats at the chef's counter</h3>
+              <div class="details">
+                <span>2 guests · 7:30 PM</span
+                ><span>Transfer unconfirmed · deposit terms unknown</span>
+              </div>
+              <div class="listing-foot">
+                <div><span class="price">S$24</span></div>
+                <span class="time">2 seats available</span>
+              </div>
+              <button class="offer-details" type="button">
+                View offer details
+              </button>
+            </div>
+          </article>
+          <article
+            class="listing"
+            data-category="stay"
+            data-source="official"
+            data-search="hotel stay room arts district quiet room singapore linden"
+            data-hours="5"
+            data-day="today"
+            data-slot="evening"
+            data-capacity="2"
+          >
+            <div class="listing-visual visual-hotel">
+              <span class="visual-label">The Linden · Arts District</span
+              ><button
+                class="saved"
+                aria-label="Save room"
+                aria-pressed="false"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="listing-body">
+              <div class="source"><i class="dot"></i>Official · The Linden</div>
+              <h3>One last room with your name on it</h3>
+              <div class="details">
+                <span>1 night · Queen · 2 guests</span
+                ><span>Check-in today · fees and cancellation unknown</span>
+              </div>
+              <div class="listing-foot">
+                <div><span class="price">S$112</span></div>
+                <span class="time">1 room left</span>
+              </div>
+              <button class="offer-details" type="button">
+                View offer details
+              </button>
+            </div>
+          </article>
+          <article
+            class="listing"
+            data-category="bus"
+            data-source="individual"
+            data-search="bus ticket johor bahru malaysia tonight coach seat singapore"
+            data-hours="4"
+            data-day="today"
+            data-slot="evening"
+            data-capacity="1"
+          >
+            <div class="listing-visual visual-bus">
+              <span class="visual-label">Singapore → Johor Bahru</span
+              ><button
+                class="saved"
+                aria-label="Save ticket"
+                aria-pressed="false"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="listing-body">
+              <div class="source individual">
+                <i class="dot"></i>Community · Daniel T.
+              </div>
+              <h3>Cross the border before bedtime</h3>
+              <div class="details">
+                <span>Coach · 1 seat</span
+                ><span
+                  >Today · 8:15 PM · operator and transfer unconfirmed</span
+                >
+              </div>
+              <div class="listing-foot">
+                <div><span class="price">S$9</span></div>
+                <span class="time">Leaves in 4h</span>
+              </div>
+              <button class="offer-details" type="button">
+                View offer details
+              </button>
+            </div>
+          </article>
+          <article
+            class="listing"
+            data-category="dining"
+            data-source="official"
+            data-search="dinner restaurant osteria luca singapore reservation table"
+            data-hours="1"
+            data-day="today"
+            data-slot="evening"
+            data-capacity="2"
+          >
+            <div class="listing-visual visual-event">
+              <span class="visual-label">Osteria Luca · Tanjong Pagar</span
+              ><button
+                class="saved"
+                aria-label="Save table"
+                aria-pressed="false"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="listing-body">
+              <div class="source">
+                <i class="dot"></i>Official · Osteria Luca
+              </div>
+              <h3>A table opened up for two</h3>
+              <div class="details">
+                <span>2 guests · 6:45 PM</span
+                ><span>Transfer unconfirmed · deposit terms unknown</span>
+              </div>
+              <div class="listing-foot">
+                <div><span class="price">S$18</span></div>
+                <span class="time">Just released</span>
+              </div>
+              <button class="offer-details" type="button">
+                View offer details
+              </button>
+            </div>
+          </article>
+          <article
+            class="listing"
+            data-category="stay"
+            data-source="individual"
+            data-search="hotel stay apartment marina bay room tonight seller"
+            data-hours="6"
+            data-day="today"
+            data-slot="evening"
+            data-capacity="2"
+          >
+            <div class="listing-visual visual-stay">
+              <span class="visual-label">Marina Bay · Singapore</span
+              ><button
+                class="saved"
+                aria-label="Save room"
+                aria-pressed="false"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="listing-body">
+              <div class="source individual">
+                <i class="dot"></i>Community · Amira K.
+              </div>
+              <h3>My city-view room, yours tonight</h3>
+              <div class="details">
+                <span>1 night · King · 2 guests</span
+                ><span>Check-in 5 PM · fees and transfer unknown</span>
+              </div>
+              <div class="listing-foot">
+                <div><span class="price">S$96</span></div>
+                <span class="time">Available tonight</span>
+              </div>
+              <button class="offer-details" type="button">
+                View offer details
+              </button>
+            </div>
+          </article>
+        </div>
+        <div class="under">
+          <button class="view-all" id="editSearch">Edit your search</button>
+        </div>
+      </section>
+      <section class="trust" id="how">
+        <div class="wrap trust-inner">
+          <h2>Know what’s confirmed.</h2>
+          <p class="trust-copy">
+            This preview uses sample offers. No provider inventory, seller
+            checks, payments, or booking confirmations are connected. A real
+            offer should show transfer eligibility, seller verification, total
+            price, and cancellation terms before payment.
+          </p>
+          <div class="trust-stats">
+            <div><strong>Sample</strong><span>Illustrative listings</span></div>
+            <div>
+              <strong>Not live</strong
+              ><span>Availability is not confirmed</span>
+            </div>
+            <div>
+              <strong>Preview</strong><span>Checkout is not connected</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap seller" id="sell">
+        <div class="seller-box">
+          <div>
+            <h2>Plans changed? Pass it on.</h2>
+            <p>
+              List your spare seat, ticket, room, or reservation in a few taps.
+            </p>
+          </div>
+          <button class="btn" id="sellBtn">
+            List your spot <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+    </main>
+    <dialog class="dialog" id="offerDialog">
+      <div class="dialog-inner">
+        <h2 id="offerTitle">Offer details</h2>
+        <p id="offerCopy"></p>
+        <div class="dialog-actions">
+          <button class="btn btn-dark" id="closeOffer" type="button">
+            Close
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="dialog" id="helpDialog">
+      <div class="dialog-inner">
+        <h2>Help & safety</h2>
+        <p>
+          This is a visual preview with sample inventory. No booking, payment,
+          identity verification, or transfer check is performed. Before a real
+          booking, confirm the provider or seller, transfer permission, complete
+          price, and cancellation terms.
+        </p>
+        <div class="dialog-actions">
+          <button class="btn btn-dark" id="closeHelp" type="button">
+            Got it
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="dialog" id="sellerDialog">
+      <form id="sellerForm" class="dialog-inner">
+        <h2>List your spot</h2>
+        <p>
+          Preview only: this creates a temporary card in this browser. It does
+          not publish an offer or confirm transfer rights.
+        </p>
+        <div class="dialog-grid">
+          <div class="dialog-field">
+            <label for="sellType">What are you selling?</label
+            ><select id="sellType" required>
+              <option value="flight">Flight ticket</option>
+              <option value="dining">Restaurant reservation</option>
+              <option value="stay">Hotel room</option>
+              <option value="bus">Bus ticket</option>
+            </select>
+          </div>
+          <div class="dialog-field">
+            <label for="sellPrice">Price (SGD)</label
+            ><input
+              id="sellPrice"
+              type="number"
+              min="1"
+              step="0.01"
+              placeholder="25"
+              required
+            />
+          </div>
+          <div class="dialog-field">
+            <label for="sellTransfer">Transfer status</label
+            ><select id="sellTransfer" required>
+              <option value="">Choose status</option>
+              <option value="Allowed">Allowed by provider</option>
+              <option value="Pending">Awaiting confirmation</option>
+              <option value="Not allowed">Not allowed</option>
+            </select>
+          </div>
+          <div class="dialog-field full">
+            <label for="sellTitle">Listing title</label
+            ><input
+              id="sellTitle"
+              maxlength="56"
+              placeholder="Two seats for dinner tonight"
+              required
+            />
+          </div>
+          <div class="dialog-field">
+            <label for="sellPlace">Location / route</label
+            ><input id="sellPlace" placeholder="Singapore" required />
+          </div>
+          <div class="dialog-field">
+            <label for="sellTime">Date and time</label
+            ><input id="sellTime" type="datetime-local" required />
+          </div>
+        </div>
+        <div class="dialog-actions">
+          <button class="btn btn-plain" type="button" id="cancelListing">
+            Cancel</button
+          ><button class="btn btn-dark" type="submit">
+            Add preview listing
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <footer class="wrap footer">
+      <div class="footer-inner">
+        <span>© 2026 Lastminute. Make today happen.</span>
+        <div class="footer-links">
+          <a href="#how">How it works</a><a href="#sell">Become a seller</a
+          ><button class="footer-help" id="helpBtn" type="button">
+            Help & safety
+          </button>
+        </div>
+      </div>
+    </footer>
+    <div class="toast" id="toast" role="status"></div>
+    <script>
+      const $ = (selector) => document.querySelector(selector),
+        $$ = (selector) => [...document.querySelectorAll(selector)];
+      const toast = $("#toast");
+      let toastTimer;
+      function say(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+      let selectedCategory = "all",
+        selectedSource = "all",
+        queryTokens = [],
+        selectedWhen = "today",
+        partySize = 1;
+      const cards = $$(".listing");
+      function updateSearchLabels() {
+        const type = $("#category").value;
+        const route = type === "flight" || type === "bus";
+        const wasRoute = $("#searchForm").classList.contains("route-mode");
+        if (route !== wasRoute) {
+          if (route) $("#destination").value = "";
+          else {
+            $("#origin").value = "";
+            $("#destinationRoute").value = "";
+          }
+        }
+        $("#searchForm").classList.toggle("route-mode", route);
+        $("#placeField").hidden = route;
+        $("#originField").hidden = !route;
+        $("#destinationField").hidden = !route;
+        $("#origin").placeholder =
+          type === "flight" ? "Origin city or airport" : "Departing from";
+        $("#destinationRoute").placeholder =
+          type === "flight" ? "Arrival city or airport" : "Traveling to";
+        $("#whereLabel").textContent =
+          type === "dining"
+            ? "Restaurant or area"
+            : type === "stay"
+              ? "Area or hotel"
+              : "Where to?";
+        $("#destination").placeholder =
+          type === "dining"
+            ? "Venue or neighborhood"
+            : "City, venue, or experience";
+        $("#partyLabel").textContent =
+          type === "flight"
+            ? "Travelers"
+            : type === "bus"
+              ? "Passengers"
+              : type === "stay"
+                ? "Guests"
+                : "Party size";
+        $("#party").options[0].text =
+          type === "dining" ? "1 guest" : "1 person";
+        for (let i = 1; i < $("#party").options.length; i++)
+          $("#party").options[i].text =
+            type === "dining" ? `${i + 1} guests` : `${i + 1} people`;
+      }
+      function currentFilterActive() {
+        return (
+          selectedCategory !== "all" ||
+          selectedSource !== "all" ||
+          queryTokens.length > 0 ||
+          selectedWhen !== "today" ||
+          partySize !== 1
+        );
+      }
+      function filterCards() {
+        let shown = 0;
+        for (const card of cards) {
+          const q = card.dataset.search || "";
+          const hours = Number(card.dataset.hours || 999);
+          const day = card.dataset.day || "today";
+          const capacity = Number(card.dataset.capacity || 1);
+          let timeMatch =
+            selectedWhen === "today"
+              ? day === "today"
+              : selectedWhen === "tomorrow"
+                ? day === "tomorrow"
+                : selectedWhen === "tonight"
+                  ? card.dataset.slot === "evening"
+                  : day === "today" && hours <= Number(selectedWhen);
+          const visible =
+            (selectedCategory === "all" ||
+              card.dataset.category === selectedCategory) &&
+            (selectedSource === "all" ||
+              card.dataset.source === selectedSource) &&
+            (!queryTokens.length ||
+              queryTokens.every((token) => q.includes(token))) &&
+            timeMatch &&
+            capacity >= partySize;
+          card.hidden = !visible;
+          if (visible) shown++;
+        }
+        const status = $("#resultText");
+        status.textContent = shown
+          ? `${shown} ${shown === 1 ? "offer" : "offers"} match your search.`
+          : "No sample offers match those details. Try another time, location, or party size.";
+        $("#resetFilters").hidden = !currentFilterActive();
+      }
+      function setCategory(value) {
+        selectedCategory = value;
+        $("#category").value = value;
+        $$(".cat").forEach((button) => {
+          const active = button.dataset.category === value;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        updateSearchLabels();
+      }
+      $$(".cat").forEach((button) =>
+        button.addEventListener("click", () => {
+          setCategory(button.dataset.category);
+          filterCards();
+        }),
+      );
+      $$(".filter[data-source]").forEach((button) =>
+        button.addEventListener("click", () => {
+          selectedSource = button.dataset.source;
+          $$(".filter[data-source]").forEach((item) => {
+            const active = item.dataset.source === selectedSource;
+            item.classList.toggle("active", active);
+            item.setAttribute("aria-pressed", String(active));
+          });
+          filterCards();
+        }),
+      );
+      $("#category").addEventListener("change", (event) =>
+        setCategory(event.target.value),
+      );
+      $("#when").addEventListener("change", (event) => {
+        selectedWhen = event.target.value;
+      });
+      $("#party").addEventListener("change", (event) => {
+        partySize = Number(event.target.value);
+      });
+      $("#searchForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        selectedCategory = $("#category").value;
+        selectedWhen = $("#when").value;
+        partySize = Number($("#party").value);
+        queryTokens = (
+          $("#origin").value +
+          " " +
+          $("#destinationRoute").value +
+          " " +
+          $("#destination").value
+        )
+          .trim()
+          .toLowerCase()
+          .split(/\s+/)
+          .filter(Boolean);
+        setCategory(selectedCategory);
+        filterCards();
+        $("#discover").scrollIntoView({ behavior: "smooth" });
+        $("#resultText").focus();
+      });
+      $("#resetFilters").addEventListener("click", () => {
+        selectedSource = "all";
+        selectedWhen = "today";
+        partySize = 1;
+        queryTokens = [];
+        $("#destination").value = "";
+        $("#origin").value = "";
+        $("#destinationRoute").value = "";
+        $("#when").value = "today";
+        $("#party").value = "1";
+        $$(".filter[data-source]").forEach((button) => {
+          const active = button.dataset.source === "all";
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        setCategory("all");
+        filterCards();
+      });
+      function openOffer(button) {
+        const card = button.closest(".listing");
+        const name = card.querySelector("h3").textContent;
+        const source = card.querySelector(".source").textContent.trim();
+        const details = [...card.querySelectorAll(".details span")]
+          .map((x) => x.textContent)
+          .join(" · ");
+        const price =
+          card.querySelector(".price")?.textContent || "Price unavailable";
+        const individual = card.dataset.source === "individual";
+        $("#offerTitle").textContent = name;
+        $("#offerCopy").textContent =
+          `${source}. ${details}. ${price}. This is a sample offer; live availability and checkout are not connected.${individual ? " Seller identity and transfer eligibility have not been verified in this preview. Confirm transfer permission, total price, and cancellation terms before any real booking." : " Provider inventory and final terms are not connected in this preview."}`;
+        $("#offerDialog").showModal();
+      }
+      $$(".offer-details").forEach((button) =>
+        button.addEventListener("click", () => openOffer(button)),
+      );
+      $$(".saved").forEach((button) =>
+        button.addEventListener("click", () => {
+          const saved = button.classList.toggle("is-saved");
+          button.setAttribute("aria-pressed", String(saved));
+          button.style.color = saved ? "#a05245" : "";
+          say(
+            saved ? "Saved in this preview." : "Removed from your saved list.",
+          );
+        }),
+      );
+      const sellerDialog = $("#sellerDialog");
+      $("#sellBtn").addEventListener("click", () => sellerDialog.showModal());
+      $("#cancelListing").addEventListener("click", () => sellerDialog.close());
+      $("#sellerForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const kind = $("#sellType").value,
+          title = $("#sellTitle").value.trim(),
+          place = $("#sellPlace").value.trim(),
+          whenValue = $("#sellTime").value,
+          whenDate = new Date(whenValue),
+          when = whenDate.toLocaleString(undefined, {
+            dateStyle: "medium",
+            timeStyle: "short",
+          }),
+          price = $("#sellPrice").value,
+          transfer = $("#sellTransfer").value;
+        if (transfer === "Not allowed") {
+          say(
+            "This offer cannot be listed unless the provider allows transfers.",
+          );
+          return;
+        }
+        const article = document.createElement("article");
+        article.className = "listing";
+        article.dataset.category = kind;
+        article.dataset.source = "individual";
+        article.dataset.search = `${title} ${place} ${kind}`.toLowerCase();
+        const hoursUntil = Math.max(
+          0,
+          (whenDate.getTime() - Date.now()) / 3600000,
+        );
+        article.dataset.hours = String(hoursUntil);
+        const today = new Date();
+        article.dataset.day =
+          whenDate.toDateString() === today.toDateString()
+            ? "today"
+            : new Date(
+                  today.getFullYear(),
+                  today.getMonth(),
+                  today.getDate() + 1,
+                ).toDateString() === whenDate.toDateString()
+              ? "tomorrow"
+              : "later";
+        article.dataset.slot = whenDate.getHours() >= 17 ? "evening" : "day";
+        article.dataset.capacity = "4";
+        const visual = document.createElement("div");
+        visual.className = `listing-visual visual-${kind}`;
+        const label = document.createElement("span");
+        label.className = "visual-label";
+        label.textContent = place;
+        visual.append(label);
+        const body = document.createElement("div");
+        body.className = "listing-body";
+        const source = document.createElement("div");
+        source.className = "source individual";
+        source.innerHTML = '<i class="dot"></i>Community · Preview listing';
+        const heading = document.createElement("h3");
+        heading.textContent = title;
+        const details = document.createElement("div");
+        details.className = "details";
+        const detailA = document.createElement("span");
+        detailA.textContent =
+          kind === "dining"
+            ? "Reservation"
+            : kind === "stay"
+              ? "Room"
+              : "Ticket";
+        const detailB = document.createElement("span");
+        detailB.textContent = `${when} · Transfer ${transfer.toLowerCase()}`;
+        details.append(detailA, detailB);
+        const foot = document.createElement("div");
+        foot.className = "listing-foot";
+        const priceBox = document.createElement("div");
+        const amount = document.createElement("span");
+        amount.className = "price";
+        amount.textContent = `S$${price}`;
+        priceBox.append(amount);
+        const availability = document.createElement("span");
+        availability.className = "time";
+        availability.textContent = "Sample · not bookable";
+        foot.append(priceBox, availability);
+        const detailButton = document.createElement("button");
+        detailButton.className = "offer-details";
+        detailButton.type = "button";
+        detailButton.textContent = "View offer details";
+        detailButton.addEventListener("click", () => openOffer(detailButton));
+        body.append(source, heading, details, foot, detailButton);
+        article.append(visual, body);
+        $("#listings").prepend(article);
+        cards.unshift(article);
+        sellerDialog.close();
+        event.target.reset();
+        selectedSource = "all";
+        selectedWhen = "today";
+        partySize = 1;
+        queryTokens = [];
+        $("#destination").value = "";
+        $("#origin").value = "";
+        $("#destinationRoute").value = "";
+        $("#when").value = "today";
+        $("#party").value = "1";
+        $$(".filter[data-source]").forEach((button) => {
+          const active = button.dataset.source === "all";
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        setCategory("all");
+        filterCards();
+        $("#discover").scrollIntoView({ behavior: "smooth" });
+        say("Preview listing added. It has not been published.");
+      });
+      $("#signin").addEventListener("click", () =>
+        say("Sign-in is not connected in this preview."),
+      );
+      $("#editSearch").addEventListener("click", () => {
+        $("#searchForm").scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+        $("#destination").focus();
+      });
+      $("#closeOffer").addEventListener("click", () =>
+        $("#offerDialog").close(),
+      );
+      $("#helpBtn").addEventListener("click", () =>
+        $("#helpDialog").showModal(),
+      );
+      $("#closeHelp").addEventListener("click", () => $("#helpDialog").close());
+      const menuToggle = $("#menuToggle"),
+        mainNav = $("#mainNav");
+      menuToggle.addEventListener("click", () => {
+        const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!expanded));
+        mainNav.classList.toggle("open", !expanded);
+      });
+      mainNav.querySelectorAll("a").forEach((link) =>
+        link.addEventListener("click", () => {
+          menuToggle.setAttribute("aria-expanded", "false");
+          mainNav.classList.remove("open");
+        }),
+      );
+      const minDate = new Date(
+        Date.now() - new Date().getTimezoneOffset() * 60000,
+      )
+        .toISOString()
+        .slice(0, 16);
+      $("#sellTime").min = minDate;
+      updateSearchLabels();
+      filterCards();
+    </script>
+  </body>
+</html>
