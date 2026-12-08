@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Seller Dashboard — Lastminute</title>
+    <title>Seller Dashboard — lastminute</title>
     <style>
       :root {
         --paper: #f7f5ef;
@@ -332,10 +332,13 @@
           font-size: 28px;
         }
       }
-    </style>
+    
+      .login-panel{width:min(420px,calc(100% - 32px));margin:10vh auto;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:var(--shadow)}.login-panel h1{margin:0 0 8px}.login-panel p{color:var(--muted);line-height:1.55}.login-panel form{display:grid;gap:10px}.login-panel input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fffefa;color:var(--ink)}.login-panel [role=alert]{color:var(--danger);font-size:13px;min-height:1em}.top-actions{display:flex;gap:10px;align-items:center}.small-button{min-height:36px}.booking-list{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:12px}.booking-list li{margin:7px 0}.status.sold{background:#eee8de;color:#5c422e}.table-wrap[aria-busy=true]{opacity:.6}#dashboardShell[hidden],#loginPanel[hidden]{display:none!important}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9a704a;outline-offset:2px}
+      @media(max-width:680px){.top-actions{flex-wrap:wrap;justify-content:flex-end}.stats{grid-template-columns:1fr 1fr}.table-wrap{overflow-x:auto}}
+</style>
   </head>
   <body>
-    <div class="shell">
+    <section class="login-panel" id="loginPanel"><h1>Seller sign in</h1><p>Enter the seller access token configured for this deployment.</p><form id="loginForm"><label for="sellerToken">Seller token</label><input id="sellerToken" type="password" autocomplete="current-password" required /><button class="primary" type="submit">Sign in</button><p id="loginError" role="alert"></p></form></section><div class="shell" id="dashboardShell" hidden>
       <aside class="sidebar">
         <a class="brand" href="/">last<span>minute</span></a>
         <nav class="nav">
@@ -352,7 +355,7 @@
             <h1>Seller dashboard</h1>
             <p class="subtitle">Manage your inventory and listing status.</p>
           </div>
-          <button class="primary" id="newListing">+ New listing</button>
+          <div class="top-actions"><button class="secondary" id="logout" type="button">Sign out</button><button class="primary" id="newListing" type="button">+ New listing</button></div>
         </div>
         <section class="stats">
           <div class="stat">
@@ -362,7 +365,7 @@
             <strong id="draftCount">0</strong><span>Draft listings</span>
           </div>
           <div class="stat">
-            <strong id="revenueCount">S$0</strong><span>Listed value</span>
+            <strong id="revenueCount">S$0.00</strong><span>Remaining active value</span><small>Price × remaining stock; excludes sold and draft listings.</small>
           </div>
         </section>
         <section class="panel" id="listings">
@@ -378,7 +381,7 @@
     <dialog id="listingDialog">
       <form class="dialog-inner" id="listingForm">
         <h2 id="dialogTitle">New listing</h2>
-        <p>Provide accurate transfer and availability details.</p>
+        <p>Use Singapore local time. Offers pending transfer confirmation cannot be checked out yet.</p>
         <input type="hidden" id="listingId" />
         <div class="form-grid">
           <div class="field">
@@ -419,7 +422,7 @@
             ><input
               id="capacity"
               type="number"
-              min="1"
+              min="0"
               max="20"
               value="1"
               required
@@ -430,7 +433,7 @@
             ><select id="transferStatus" required>
               <option value="Allowed">Allowed by provider</option>
               <option value="Pending">Awaiting confirmation</option>
-              <option value="Not allowed">Not allowed</option>
+              
             </select>
           </div>
           <div class="field full">
@@ -483,190 +486,51 @@
     <div class="toast" id="toast" role="status"></div>
 
     <script>
-      const listingDialog = document.querySelector("#listingDialog");
-      const listingForm = document.querySelector("#listingForm");
-      const toast = document.querySelector("#toast");
-      let toastTimer;
-
-      function say(message) {
-        toast.textContent = message;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
-      }
-
-      function escapeHtml(value) {
-        return String(value).replace(
-          /[&<>'"]/g,
-          (character) =>
-            ({
-              "&": "&amp;",
-              "<": "&lt;",
-              ">": "&gt;",
-              "'": "&#39;",
-              '"': "&quot;",
-            })[character],
-        );
-      }
-
-      function formatDate(value) {
-        const date = new Date(value);
-        return Number.isNaN(date.getTime())
-          ? value
-          : date.toLocaleString(undefined, {
-              dateStyle: "medium",
-              timeStyle: "short",
-            });
-      }
-
-      async function loadListings() {
-        const response = await fetch("/api/seller/listings");
-        if (!response.ok) throw new Error("Could not load listings.");
-        const listings = await response.json();
-
-        document.querySelector("#activeCount").textContent = listings.filter(
-          (listing) => listing.status === "active",
-        ).length;
-        document.querySelector("#draftCount").textContent = listings.filter(
-          (listing) => listing.status === "draft",
-        ).length;
-        const total = listings.reduce(
-          (sum, listing) => sum + Number(listing.price || 0),
-          0,
-        );
-        document.querySelector("#revenueCount").textContent =
-          `S$${total.toFixed(2)}`;
-        document.querySelector("#listingCount").textContent =
-          `${listings.length} ${listings.length === 1 ? "listing" : "listings"}`;
-
-        const tableWrap = document.querySelector("#tableWrap");
-        if (!listings.length) {
-          tableWrap.innerHTML =
-            '<div class="empty"><strong>No listings yet.</strong><br />Create your first offer to get started.</div>';
-          return;
-        }
-
-        tableWrap.innerHTML = `<table><thead><tr><th>Listing</th><th>Type</th><th>Date</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody>${listings
-          .map(
-            (listing) => `
-          <tr>
-            <td><strong>${escapeHtml(listing.title)}</strong><br /><span class="subtitle">${escapeHtml(listing.place)}</span></td>
-            <td>${escapeHtml(listing.category)}</td>
-            <td>${escapeHtml(formatDate(listing.dateTime))}</td>
-            <td>S$${Number(listing.price).toFixed(2)}</td>
-            <td><span class="status ${listing.status}">${escapeHtml(listing.status)}</span></td>
-            <td><div class="row-actions"><button class="small-button edit" data-id="${listing.id}">Edit</button><button class="small-button danger delete" data-id="${listing.id}">Delete</button></div></td>
-          </tr>`,
-          )
-          .join("")}</tbody></table>`;
-
-        tableWrap
-          .querySelectorAll(".edit")
-          .forEach((button) =>
-            button.addEventListener("click", () =>
-              editListing(
-                listings.find((listing) => listing.id === button.dataset.id),
-              ),
-            ),
-          );
-        tableWrap
-          .querySelectorAll(".delete")
-          .forEach((button) =>
-            button.addEventListener("click", () =>
-              deleteListing(button.dataset.id),
-            ),
-          );
-      }
-
-      function openNewListing() {
-        listingForm.reset();
-        document.querySelector("#listingId").value = "";
-        document.querySelector("#dialogTitle").textContent = "New listing";
-        document.querySelector("#status").value = "active";
-        document.querySelector("#capacity").value = "1";
-        listingDialog.showModal();
-      }
-
-      function editListing(listing) {
-        if (!listing) return;
-        document.querySelector("#listingId").value = listing.id;
-        document.querySelector("#dialogTitle").textContent = "Edit listing";
-        document.querySelector("#category").value = listing.category;
-        document.querySelector("#status").value = listing.status;
-        document.querySelector("#title").value = listing.title;
-        document.querySelector("#place").value = listing.place;
-        document.querySelector("#price").value = listing.price;
-        document.querySelector("#dateTime").value = listing.dateTime;
-        document.querySelector("#capacity").value = listing.capacity;
-        document.querySelector("#transferStatus").value =
-          listing.transferStatus;
-        document.querySelector("#provider").value = listing.provider;
-        document.querySelector("#fee").value = listing.fee;
-        document.querySelector("#cancellationPolicy").value =
-          listing.cancellationPolicy;
-        document.querySelector("#terms").value = listing.terms;
-        listingDialog.showModal();
-      }
-
-      async function deleteListing(id) {
-        if (!confirm("Delete this listing? This cannot be undone.")) return;
-        const response = await fetch(`/api/listings/${id}`, {
-          method: "DELETE",
-        });
-        if (!response.ok) {
-          const body = await response.json();
-          say(body.error || "Could not delete listing.");
-          return;
-        }
-        say("Listing deleted.");
-        await loadListings();
-      }
-
-      document
-        .querySelector("#newListing")
-        .addEventListener("click", openNewListing);
-      document
-        .querySelector("#cancelForm")
-        .addEventListener("click", () => listingDialog.close());
-
-      listingForm.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const id = document.querySelector("#listingId").value;
-        const payload = {
-          category: document.querySelector("#category").value,
-          status: document.querySelector("#status").value,
-          title: document.querySelector("#title").value.trim(),
-          place: document.querySelector("#place").value.trim(),
-          price: document.querySelector("#price").value,
-          dateTime: document.querySelector("#dateTime").value,
-          capacity: document.querySelector("#capacity").value,
-          transferStatus: document.querySelector("#transferStatus").value,
-          provider: document.querySelector("#provider").value.trim(),
-          fee: document.querySelector("#fee").value,
-          cancellationPolicy: document
-            .querySelector("#cancellationPolicy")
-            .value.trim(),
-          terms: document.querySelector("#terms").value.trim(),
-        };
-        const response = await fetch(
-          id ? `/api/listings/${id}` : "/api/listings",
-          {
-            method: id ? "PUT" : "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-          },
-        );
-        const body = await response.json();
-        if (!response.ok) {
-          say(body.error || "Could not save listing.");
-          return;
-        }
-        listingDialog.close();
-        say(id ? "Listing updated." : "Listing created.");
-        await loadListings();
-      });
-
-      loadListings().catch((error) => say(error.message));
-    </script>
-  </body>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const tokenKey="lastminute.sellerToken",loginPanel=$("#loginPanel"),dashboard=$("#dashboardShell"),loginError=$("#loginError"),toast=$("#toast");
+let toastTimer;
+function say(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),3000)}
+function authHeaders(extra={}){const token=sessionStorage.getItem(tokenKey);return {...extra,Authorization:"Bearer "+(token||"")}}
+function showLogin(message=""){loginPanel.hidden=false;dashboard.hidden=true;loginError.textContent=message;$("#sellerToken").focus()}
+function showDashboard(){loginPanel.hidden=true;dashboard.hidden=false}
+function formatDate(value){const date=new Date(value);return Number.isNaN(date.getTime())?String(value||""):date.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Singapore"})}
+function inputDateTime(value){const date=new Date(value);if(Number.isNaN(date.getTime()))return "";const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Singapore",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(date);const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":"+p.minute}
+function cell(text){const td=document.createElement("td");td.textContent=String(text??"");return td}
+function money(value){return "S$"+Number(value||0).toFixed(2)}
+function renderBookings(bookings){const details=document.createElement("details"),summary=document.createElement("summary"),list=document.createElement("ul");summary.textContent="Bookings ("+bookings.length+")";list.className="booking-list";if(!bookings.length){const item=document.createElement("li");item.textContent="No bookings yet.";list.append(item)}else{bookings.forEach(booking=>{const item=document.createElement("li");item.textContent=String(booking.buyerName||"Buyer")+" · "+String(booking.buyerEmail||"")+" · "+booking.quantity+" · "+money(booking.total)+" · "+formatDate(booking.createdAt);list.append(item)})}details.append(summary,list);return details}
+function renderTable(listings){
+ const wrap=$("#tableWrap");wrap.replaceChildren();
+ if(!listings.length){const empty=document.createElement("div");empty.className="empty";const title=document.createElement("strong");title.textContent="No listings yet.";const text=document.createElement("span");text.textContent=" Create your first offer to get started.";empty.append(title,document.createElement("br"),text);wrap.append(empty);return}
+ const table=document.createElement("table"),thead=document.createElement("thead"),header=document.createElement("tr");
+ ["Listing","Type","Date","Price + fee","Remaining","Bookings","Status","Actions"].forEach(label=>{const th=document.createElement("th");th.scope="col";th.textContent=label;header.append(th)});thead.append(header);table.append(thead);
+ const tbody=document.createElement("tbody");
+ listings.forEach(listing=>{
+  const row=document.createElement("tr"),name=cell("");const title=document.createElement("strong");title.textContent=listing.title;const place=document.createElement("span");place.className="subtitle";place.textContent=listing.place;name.append(title,document.createElement("br"),place);row.append(name,cell(listing.category),cell(formatDate(listing.dateTime)),cell(money(listing.price)+" + "+money(listing.fee)+" fee"),cell(String(listing.capacity)+" remaining"));
+  const bookingCell=document.createElement("td");bookingCell.append(renderBookings(listing.bookings||[]));row.append(bookingCell);
+  const statusCell=document.createElement("td"),badge=document.createElement("span");badge.className="status "+listing.status;badge.textContent=listing.status;statusCell.append(badge);row.append(statusCell);
+  const actionCell=document.createElement("td"),actions=document.createElement("div");actions.className="row-actions";const edit=document.createElement("button");edit.className="small-button edit";edit.type="button";edit.textContent="Edit";edit.dataset.id=listing.id;edit.setAttribute("aria-label","Edit "+listing.title);edit.addEventListener("click",()=>editListing(listing));const remove=document.createElement("button");remove.className="small-button danger delete";remove.type="button";remove.textContent="Delete";remove.dataset.id=listing.id;remove.setAttribute("aria-label","Delete "+listing.title);remove.addEventListener("click",()=>deleteListing(listing.id));actions.append(edit,remove);actionCell.append(actions);row.append(actionCell);tbody.append(row)
+ });
+ table.append(tbody);wrap.append(table)
+}
+async function loadListings(){
+ const wrap=$("#tableWrap");wrap.setAttribute("aria-busy","true");
+ try{const response=await fetch("/api/seller/listings",{headers:authHeaders()});const listings=await response.json();if(response.status===401||response.status===503){sessionStorage.removeItem(tokenKey);showLogin(listings.error||"Seller access is unavailable.");return}if(!response.ok)throw new Error(listings.error||"Could not load listings.");
+  const active=listings.filter(item=>item.status==="active"&&Number(item.capacity)>0);
+  const totalCents=active.reduce((sum,item)=>sum+Math.round(Number(item.price||0)*100)*Number(item.capacity),0);
+  $("#activeCount").textContent=String(active.length);$("#draftCount").textContent=String(listings.filter(item=>item.status==="draft").length);$("#revenueCount").textContent=money(totalCents/100);$("#listingCount").textContent=listings.length+" "+(listings.length===1?"listing":"listings");renderTable(listings)
+ }catch(error){say(error.message||"Could not load listings.")}finally{wrap.removeAttribute("aria-busy")}
+}
+function syncCapacityMinimum(){const capacity=$("#capacity");capacity.min=$("#status").value==="sold"?"0":"1"}
+function openNewListing(){listingForm.reset();$("#listingId").value="";$("#dialogTitle").textContent="New listing";$("#status").value="active";$("#capacity").value="1";syncCapacityMinimum();listingDialog.showModal()}
+function editListing(listing){$("#listingId").value=listing.id;$("#dialogTitle").textContent="Edit listing";$("#category").value=listing.category;$("#status").value=listing.status;$("#title").value=listing.title;$("#place").value=listing.place;$("#price").value=listing.price;$("#dateTime").value=inputDateTime(listing.dateTime);$("#capacity").value=listing.capacity;$("#transferStatus").value=listing.transferStatus;$("#provider").value=listing.provider;$("#fee").value=listing.fee;$("#cancellationPolicy").value=listing.cancellationPolicy;$("#terms").value=listing.terms;syncCapacityMinimum();listingDialog.showModal()}
+async function deleteListing(id){if(!confirm("Delete this listing? This cannot be undone."))return;try{const response=await fetch("/api/listings/"+encodeURIComponent(id),{method:"DELETE",headers:authHeaders()});const body=await response.json();if(!response.ok)throw new Error(body.error||"Could not delete listing.");say("Listing deleted.");await loadListings()}catch(error){say(error.message)}}
+const listingDialog=$("#listingDialog"),listingForm=$("#listingForm");
+$("#loginForm").addEventListener("submit",async event=>{event.preventDefault();loginError.textContent="";const button=event.submitter||$("#loginForm button[type=submit]");button.disabled=true;try{const response=await fetch("/api/seller/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:$("#sellerToken").value})});const body=await response.json();if(!response.ok)throw new Error(body.error||"Seller sign-in failed.");sessionStorage.setItem(tokenKey,$("#sellerToken").value);$("#sellerToken").value="";showDashboard();await loadListings()}catch(error){loginError.textContent=error.message}finally{button.disabled=false}});
+$("#logout").addEventListener("click",()=>{sessionStorage.removeItem(tokenKey);showLogin("You have signed out.")});
+$("#newListing").addEventListener("click",openNewListing);$("#cancelForm").addEventListener("click",()=>listingDialog.close());$("#status").addEventListener("change",syncCapacityMinimum);
+listingForm.addEventListener("submit",async event=>{event.preventDefault();const id=$("#listingId").value;const payload={category:$("#category").value,status:$("#status").value,title:$("#title").value.trim(),place:$("#place").value.trim(),price:$("#price").value,dateTime:$("#dateTime").value,capacity:$("#capacity").value,transferStatus:$("#transferStatus").value,provider:$("#provider").value.trim(),fee:$("#fee").value,cancellationPolicy:$("#cancellationPolicy").value.trim(),terms:$("#terms").value.trim()};const button=$("#saveListing");button.disabled=true;try{const response=await fetch(id?"/api/listings/"+encodeURIComponent(id):"/api/listings",{method:id?"PUT":"POST",headers:authHeaders({"Content-Type":"application/json"}),body:JSON.stringify(payload)});const body=await response.json();if(!response.ok)throw new Error(body.error||"Could not save listing.");listingDialog.close();say(id?"Listing updated.":"Listing created.");await loadListings()}catch(error){say(error.message)}finally{button.disabled=false}});
+$("#dateTime").min=inputDateTime(new Date().toISOString());
+if(sessionStorage.getItem(tokenKey)){showDashboard();loadListings()}else showLogin();
+</script>
+</body>
 </html>

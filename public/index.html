@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f7f5ef" />
-    <title>LaMaR</title>
+    <title>lastminute</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -1078,7 +1078,9 @@
           grid-column: auto;
         }
       }
-    </style>
+    
+      .sample-mark{position:absolute;z-index:2;top:12px;left:12px;background:#fffefa;color:#5c422e;border:1px solid #e7e1d6;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:700}.sample-cta:disabled{cursor:not-allowed;opacity:.68}.fee-label{display:block;color:#716b61;font-size:10px;margin-top:3px}.form-error{color:#9d493f;font-size:12px;min-height:1.2em;margin:6px 0}.search-box .field{border:0!important}@media(min-width:821px){.search-box .field{border-right:1px solid var(--line)!important}}.search-box .field[hidden]{display:none!important}
+</style>
   </head>
   <body>
     <header class="wrap topbar">
@@ -1150,7 +1152,7 @@
           <div class="field">
             <label for="when">When</label
             ><select id="when">
-              <option value="today">Anytime today</option>
+              <option value="all">Any upcoming time</option>
               <option value="3">Within 3 hours</option>
               <option value="6">Within 6 hours</option>
               <option value="tonight">Tonight</option>
@@ -1312,10 +1314,10 @@
               <h3>A little Bali, a lot sooner</h3>
               <div class="details">
                 <span>SIN → DPS · 1 seat</span
-                ><span>Today · 6:40 PM · fare rules not shown</span>
+                ><span>Today · 6:40 PM · fare rules not shown</span><span class="sample-mark">Sample</span>
               </div>
               <div class="listing-foot">
-                <div><span class="price">S$89</span></div>
+                <div><span class="price">S$89</span><span class="fee-label">+ S$4.00 fee</span></div>
                 <span class="time"
                   ><svg
                     viewBox="0 0 24 24"
@@ -1328,7 +1330,7 @@
                   >Leaves in 2h</span
                 >
               </div>
-              <button class="offer-details" type="button">Buy now</button>
+              <button class="offer-details sample-cta" type="button" aria-label="Sample offer A little Bali, a lot sooner, not bookable" disabled>Sample · not bookable</button>
             </div>
           </article>
           <article
@@ -1367,13 +1369,13 @@
               <h3>Two seats at the chef's counter</h3>
               <div class="details">
                 <span>2 guests · 7:30 PM</span
-                ><span>Transfer unconfirmed · deposit terms unknown</span>
+                ><span>Transfer unconfirmed · deposit terms unknown</span><span class="sample-mark">Sample</span>
               </div>
               <div class="listing-foot">
-                <div><span class="price">S$24</span></div>
+                <div><span class="price">S$24</span><span class="fee-label">+ S$1.50 fee</span></div>
                 <span class="time">2 seats available</span>
               </div>
-              <button class="offer-details" type="button">Buy now</button>
+              <button class="offer-details sample-cta" type="button" aria-label="Sample offer Two seats at the chef's counter, not bookable" disabled>Sample · not bookable</button>
             </div>
           </article>
           <article
@@ -1410,13 +1412,13 @@
               <h3>One last room with your name on it</h3>
               <div class="details">
                 <span>1 night · Queen · 2 guests</span
-                ><span>Check-in today · fees and cancellation unknown</span>
+                ><span>Check-in today · fees and cancellation unknown</span><span class="sample-mark">Sample</span>
               </div>
               <div class="listing-foot">
-                <div><span class="price">S$112</span></div>
+                <div><span class="price">S$112</span><span class="fee-label">+ S$6.00 fee</span></div>
                 <span class="time">1 room left</span>
               </div>
-              <button class="offer-details" type="button">Buy now</button>
+              <button class="offer-details sample-cta" type="button" aria-label="Sample offer One last room with your name on it, not bookable" disabled>Sample · not bookable</button>
             </div>
           </article>
           <article
@@ -1460,10 +1462,10 @@
                 >
               </div>
               <div class="listing-foot">
-                <div><span class="price">S$9</span></div>
+                <div><span class="price">S$9</span><span class="fee-label">+ S$1.00 fee</span><span class="sample-mark">Sample</span></div>
                 <span class="time">Leaves in 4h</span>
               </div>
-              <button class="offer-details" type="button">Buy now</button>
+              <button class="offer-details sample-cta" type="button" aria-label="Sample offer Cross the border before bedtime, not bookable" disabled>Sample · not bookable</button>
             </div>
           </article>
           <article
@@ -1502,13 +1504,13 @@
               <h3>A table opened up for two</h3>
               <div class="details">
                 <span>2 guests · 6:45 PM</span
-                ><span>Transfer unconfirmed · deposit terms unknown</span>
+                ><span>Transfer unconfirmed · deposit terms unknown</span><span class="sample-mark">Sample</span>
               </div>
               <div class="listing-foot">
-                <div><span class="price">S$18</span></div>
+                <div><span class="price">S$18</span><span class="fee-label">+ S$1.50 fee</span></div>
                 <span class="time">Just released</span>
               </div>
-              <button class="offer-details" type="button">Buy now</button>
+              <button class="offer-details sample-cta" type="button" aria-label="Sample offer A table opened up for two, not bookable" disabled>Sample · not bookable</button>
             </div>
           </article>
           <article
@@ -1547,13 +1549,13 @@
               <h3>My city-view room, yours tonight</h3>
               <div class="details">
                 <span>1 night · King · 2 guests</span
-                ><span>Check-in 5 PM · fees and transfer unknown</span>
+                ><span>Check-in 5 PM · fees and transfer unknown</span><span class="sample-mark">Sample</span>
               </div>
               <div class="listing-foot">
-                <div><span class="price">S$96</span></div>
+                <div><span class="price">S$96</span><span class="fee-label">+ S$5.00 fee</span></div>
                 <span class="time">Available tonight</span>
               </div>
-              <button class="offer-details" type="button">Buy now</button>
+              <button class="offer-details sample-cta" type="button" aria-label="Sample offer My city-view room, yours tonight, not bookable" disabled>Sample · not bookable</button>
             </div>
           </article>
         </div>
@@ -1564,9 +1566,7 @@
       <section class="trust" id="how">
         <div class="wrap trust-inner">
           <h2>Know what’s confirmed.</h2>
-          <p class="trust-copy">
-            Seller inventory is stored and checked live. Availability is confirmed at checkout, with final price and cancellation terms shown before purchase. Payment provider integration is still required for real card charges.
-          </p>
+          <p class="trust-copy">Seller listings are stored and checked live. Checkout creates a prototype booking only; no real payment is taken. Before booking in a live service, confirm transfer eligibility, seller identity, the full fee, and cancellation terms.</p>
           <div class="trust-stats">
             <div><strong>Live</strong><span>Seller inventory</span></div>
             <div><strong>Checked</strong><span>Availability at checkout</span></div>
@@ -1593,7 +1593,7 @@
         <h2 id="offerTitle">Offer details</h2>
         <p id="offerCopy"></p>
         <div id="availabilityCopy" class="subtitle"></div>
-        <form id="checkoutForm" hidden>
+        <p class="form-error" id="checkoutError" role="alert"></p><form id="checkoutForm" hidden>
           <div class="dialog-grid">
             <div class="dialog-field">
               <label for="buyerName">Name</label>
@@ -1656,73 +1656,10 @@
         </div>
       </div>
     </dialog>
-    <dialog class="dialog" id="sellerDialog">
-      <form id="sellerForm" class="dialog-inner">
-        <h2>List your spot</h2>
-        <p>
-          Preview only: this creates a temporary card in this browser. It does
-          not publish an offer or confirm transfer rights.
-        </p>
-        <div class="dialog-grid">
-          <div class="dialog-field">
-            <label for="sellType">What are you selling?</label
-            ><select id="sellType" required>
-              <option value="flight">Flight ticket</option>
-              <option value="dining">Restaurant reservation</option>
-              <option value="stay">Hotel room</option>
-              <option value="bus">Bus ticket</option>
-            </select>
-          </div>
-          <div class="dialog-field">
-            <label for="sellPrice">Price (SGD)</label
-            ><input
-              id="sellPrice"
-              type="number"
-              min="1"
-              step="0.01"
-              placeholder="25"
-              required
-            />
-          </div>
-          <div class="dialog-field">
-            <label for="sellTransfer">Transfer status</label
-            ><select id="sellTransfer" required>
-              <option value="">Choose status</option>
-              <option value="Allowed">Allowed by provider</option>
-              <option value="Pending">Awaiting confirmation</option>
-              <option value="Not allowed">Not allowed</option>
-            </select>
-          </div>
-          <div class="dialog-field full">
-            <label for="sellTitle">Listing title</label
-            ><input
-              id="sellTitle"
-              maxlength="56"
-              placeholder="Two seats for dinner tonight"
-              required
-            />
-          </div>
-          <div class="dialog-field">
-            <label for="sellPlace">Location / route</label
-            ><input id="sellPlace" placeholder="Singapore" required />
-          </div>
-          <div class="dialog-field">
-            <label for="sellTime">Date and time</label
-            ><input id="sellTime" type="datetime-local" required />
-          </div>
-        </div>
-        <div class="dialog-actions">
-          <button class="btn btn-plain" type="button" id="cancelListing">
-            Cancel</button
-          ><button class="btn btn-dark" type="submit">
-            Add preview listing
-          </button>
-        </div>
-      </form>
-    </dialog>
+    
     <footer class="wrap footer">
       <div class="footer-inner">
-        <span>© 2026 Lastminute. Make today happen.</span>
+        <span>© 2026 lastminute. Make today happen.</span>
         <div class="footer-links">
           <a href="#how">How it works</a
           ><a href="/seller.html">Become a seller</a
@@ -1734,497 +1671,44 @@
     </footer>
     <div class="toast" id="toast" role="status"></div>
     <script>
-      const $ = (selector) => document.querySelector(selector),
-        $$ = (selector) => [...document.querySelectorAll(selector)];
-      const toast = $("#toast");
-      let toastTimer;
-      function say(message) {
-        toast.textContent = message;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
-      }
-      let selectedCategory = "all",
-        selectedSource = "all",
-        queryTokens = [],
-        selectedWhen = "today",
-        partySize = 1;
-      let cards = $$(".listing");
-
-      function createBackendCard(listing) {
-        const article = document.createElement("article");
-        article.className = "listing";
-        article.dataset.category = listing.category;
-        article.dataset.source = "individual";
-        article.dataset.search =
-          `${listing.title} ${listing.place} ${listing.category}`.toLowerCase();
-        const date = new Date(listing.dateTime);
-        const hoursUntil = Math.max(0, (date.getTime() - Date.now()) / 3600000);
-        article.dataset.hours = String(hoursUntil);
-        const today = new Date();
-        article.dataset.day =
-          date.toDateString() === today.toDateString() ? "today" : "later";
-        article.dataset.slot = date.getHours() >= 17 ? "evening" : "day";
-        article.dataset.capacity = String(listing.capacity);
-
-        const visual = document.createElement("div");
-        const visualClasses = {
-          flight: "visual-flight",
-          dining: "visual-dinner",
-          stay: "visual-stay",
-          bus: "visual-bus",
-        };
-        visual.className = `listing-visual ${visualClasses[listing.category] || "visual-dinner"}`;
-        const label = document.createElement("span");
-        label.className = "visual-label";
-        label.textContent = listing.place;
-        visual.append(label);
-
-        const body = document.createElement("div");
-        body.className = "listing-body";
-        body.innerHTML = `
-          <div class="source individual"><i class="dot"></i>Community · Seller</div>
-          <h3></h3>
-          <div class="details"><span>${listing.category === "dining" ? "Reservation" : listing.category === "stay" ? "Room" : "Ticket"} · ${listing.capacity} available</span><span>${date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })} · Transfer ${listing.transferStatus.toLowerCase()}</span></div>
-          <div class="listing-foot"><div><span class="price">S$${Number(listing.price).toFixed(2)}</span></div><span class="time">Seller listing</span></div>
-          <button class="offer-details" type="button">Buy now</button>`;
-        body.querySelector("h3").textContent = listing.title;
-        body
-          .querySelector(".offer-details")
-          .addEventListener("click", (event) => openOffer(event.currentTarget));
-        article.append(visual, body);
-        return article;
-      }
-
-      async function loadBackendListings(refresh = false) {
-        try {
-          const response = await fetch("/api/listings");
-          if (!response.ok) throw new Error("Could not load listings.");
-          const listings = await response.json();
-          if (refresh) {
-            $$(".listing[data-listing-id]").forEach((card) => card.remove());
-            cards = [];
-          }
-          listings.forEach((listing) => {
-            const existing = cards.find(
-              (card) => card.dataset.listingId === listing.id,
-            );
-            if (!existing) {
-              const article = createBackendCard(listing);
-              article.dataset.listingId = listing.id;
-              document.querySelector("#listings").prepend(article);
-            }
-          });
-          cards = $$(".listing");
-          filterCards();
-        } catch (error) {
-          say(error.message);
-        }
-      }
-
-      function updateSearchLabels() {
-        const type = $("#category").value;
-        const route = type === "flight" || type === "bus";
-        const wasRoute = $("#searchForm").classList.contains("route-mode");
-        if (route !== wasRoute) {
-          if (route) $("#destination").value = "";
-          else {
-            $("#origin").value = "";
-            $("#destinationRoute").value = "";
-          }
-        }
-        $("#searchForm").classList.toggle("route-mode", route);
-        $("#placeField").hidden = route;
-        $("#originField").hidden = !route;
-        $("#destinationField").hidden = !route;
-        $("#origin").placeholder =
-          type === "flight" ? "Origin city or airport" : "Departing from";
-        $("#destinationRoute").placeholder =
-          type === "flight" ? "Arrival city or airport" : "Traveling to";
-        $("#whereLabel").textContent =
-          type === "dining"
-            ? "Restaurant or area"
-            : type === "stay"
-              ? "Area or hotel"
-              : "Where to?";
-        $("#destination").placeholder =
-          type === "dining"
-            ? "Venue or neighborhood"
-            : "City, venue, or experience";
-        $("#partyLabel").textContent =
-          type === "flight"
-            ? "Travelers"
-            : type === "bus"
-              ? "Passengers"
-              : type === "stay"
-                ? "Guests"
-                : "Party size";
-        $("#party").options[0].text =
-          type === "dining" ? "1 guest" : "1 person";
-        for (let i = 1; i < $("#party").options.length; i++)
-          $("#party").options[i].text =
-            type === "dining" ? `${i + 1} guests` : `${i + 1} people`;
-      }
-      function currentFilterActive() {
-        return (
-          selectedCategory !== "all" ||
-          selectedSource !== "all" ||
-          queryTokens.length > 0 ||
-          selectedWhen !== "today" ||
-          partySize !== 1
-        );
-      }
-      function filterCards() {
-        let shown = 0;
-        for (const card of cards) {
-          const q = card.dataset.search || "";
-          const hours = Number(card.dataset.hours || 999);
-          const day = card.dataset.day || "today";
-          const capacity = Number(card.dataset.capacity || 1);
-          let timeMatch =
-            selectedWhen === "today"
-              ? day === "today"
-              : selectedWhen === "tomorrow"
-                ? day === "tomorrow"
-                : selectedWhen === "tonight"
-                  ? card.dataset.slot === "evening"
-                  : day === "today" && hours <= Number(selectedWhen);
-          const visible =
-            (selectedCategory === "all" ||
-              card.dataset.category === selectedCategory) &&
-            (selectedSource === "all" ||
-              card.dataset.source === selectedSource) &&
-            (!queryTokens.length ||
-              queryTokens.every((token) => q.includes(token))) &&
-            timeMatch &&
-            capacity >= partySize;
-          card.hidden = !visible;
-          if (visible) shown++;
-        }
-        const status = $("#resultText");
-        status.textContent = shown
-          ? `${shown} ${shown === 1 ? "offer" : "offers"} match your search.`
-          : "No sample offers match those details. Try another time, location, or party size.";
-        $("#resetFilters").hidden = !currentFilterActive();
-      }
-      function setCategory(value) {
-        selectedCategory = value;
-        $("#category").value = value;
-        $$(".cat").forEach((button) => {
-          const active = button.dataset.category === value;
-          button.classList.toggle("active", active);
-          button.setAttribute("aria-pressed", String(active));
-        });
-        updateSearchLabels();
-      }
-      $$(".cat").forEach((button) =>
-        button.addEventListener("click", () => {
-          setCategory(button.dataset.category);
-          filterCards();
-        }),
-      );
-      $$(".filter[data-source]").forEach((button) =>
-        button.addEventListener("click", () => {
-          selectedSource = button.dataset.source;
-          $$(".filter[data-source]").forEach((item) => {
-            const active = item.dataset.source === selectedSource;
-            item.classList.toggle("active", active);
-            item.setAttribute("aria-pressed", String(active));
-          });
-          filterCards();
-        }),
-      );
-      $("#category").addEventListener("change", (event) =>
-        setCategory(event.target.value),
-      );
-      $("#when").addEventListener("change", (event) => {
-        selectedWhen = event.target.value;
-      });
-      $("#party").addEventListener("change", (event) => {
-        partySize = Number(event.target.value);
-      });
-      $("#searchForm").addEventListener("submit", (event) => {
-        event.preventDefault();
-        selectedCategory = $("#category").value;
-        selectedWhen = $("#when").value;
-        partySize = Number($("#party").value);
-        queryTokens = (
-          $("#origin").value +
-          " " +
-          $("#destinationRoute").value +
-          " " +
-          $("#destination").value
-        )
-          .trim()
-          .toLowerCase()
-          .split(/\s+/)
-          .filter(Boolean);
-        setCategory(selectedCategory);
-        filterCards();
-        $("#discover").scrollIntoView({ behavior: "smooth" });
-        $("#resultText").focus();
-      });
-      $("#resetFilters").addEventListener("click", () => {
-        selectedSource = "all";
-        selectedWhen = "today";
-        partySize = 1;
-        queryTokens = [];
-        $("#destination").value = "";
-        $("#origin").value = "";
-        $("#destinationRoute").value = "";
-        $("#when").value = "today";
-        $("#party").value = "1";
-        $$(".filter[data-source]").forEach((button) => {
-          const active = button.dataset.source === "all";
-          button.classList.toggle("active", active);
-          button.setAttribute("aria-pressed", String(active));
-        });
-        setCategory("all");
-        filterCards();
-      });
-      async function openOffer(button) {
-        const card = button.closest(".listing");
-        const name = card.querySelector("h3").textContent;
-        const source = card.querySelector(".source").textContent.trim();
-        const details = [...card.querySelectorAll(".details span")]
-          .map((item) => item.textContent)
-          .join(" · ");
-        const price =
-          card.querySelector(".price")?.textContent || "Price unavailable";
-        const listingId = card.dataset.listingId;
-
-        $("#offerTitle").textContent = name;
-        $("#offerCopy").textContent = `${source}. ${details}. ${price}.`;
-        $("#availabilityCopy").textContent = "";
-        $("#checkoutForm").hidden = true;
-        $("#checkoutOffer").hidden = true;
-
-        if (listingId) {
-          try {
-            const response = await fetch(
-              `/api/listings/${listingId}/availability`,
-            );
-            const availability = await response.json();
-            if (!response.ok) throw new Error(availability.error);
-            $("#availabilityCopy").textContent = availability.available
-              ? `Live availability: ${availability.capacity} available · Fee: S$${Number(availability.fee).toFixed(2)} · ${availability.cancellationPolicy}`
-              : "This listing is no longer available.";
-            $("#offerCopy").textContent +=
-              ` Final terms: ${availability.terms}`;
-            $("#checkoutForm").hidden = !availability.available;
-            $("#checkoutOffer").hidden = !availability.available;
-            $("#checkoutQuantity").max = String(availability.capacity);
-            $("#checkoutQuantity").value = "1";
-            $("#checkoutOffer").dataset.listingId = listingId;
-            $("#checkoutOffer").dataset.price = String(availability.price);
-            $("#checkoutOffer").dataset.fee = String(availability.fee);
-            updateCheckoutTotal();
-          } catch (error) {
-            $("#availabilityCopy").textContent = error.message;
-          }
-        } else {
-          $("#offerCopy").textContent +=
-            " This is a sample listing. Live inventory and final provider terms are not included.";
-        }
-        $("#offerDialog").showModal();
-      }
-      $$(".offer-details").forEach((button) =>
-        button.addEventListener("click", () => openOffer(button)),
-      );
-      $$(".saved").forEach((button) =>
-        button.addEventListener("click", () => {
-          const saved = button.classList.toggle("is-saved");
-          button.setAttribute("aria-pressed", String(saved));
-          button.style.color = saved ? "#a05245" : "";
-          say(
-            saved ? "Saved in this preview." : "Removed from your saved list.",
-          );
-        }),
-      );
-      $("#sellBtn").addEventListener("click", () => {
-        window.location.href = "/seller.html";
-      });
-      $("#cancelListing").addEventListener("click", () => sellerDialog.close());
-      $("#sellerForm").addEventListener("submit", (event) => {
-        event.preventDefault();
-        const kind = $("#sellType").value,
-          title = $("#sellTitle").value.trim(),
-          place = $("#sellPlace").value.trim(),
-          whenValue = $("#sellTime").value,
-          whenDate = new Date(whenValue),
-          when = whenDate.toLocaleString(undefined, {
-            dateStyle: "medium",
-            timeStyle: "short",
-          }),
-          price = $("#sellPrice").value,
-          transfer = $("#sellTransfer").value;
-        if (transfer === "Not allowed") {
-          say(
-            "This offer cannot be listed unless the provider allows transfers.",
-          );
-          return;
-        }
-        const article = document.createElement("article");
-        article.className = "listing";
-        article.dataset.category = kind;
-        article.dataset.source = "individual";
-        article.dataset.search = `${title} ${place} ${kind}`.toLowerCase();
-        const hoursUntil = Math.max(
-          0,
-          (whenDate.getTime() - Date.now()) / 3600000,
-        );
-        article.dataset.hours = String(hoursUntil);
-        const today = new Date();
-        article.dataset.day =
-          whenDate.toDateString() === today.toDateString()
-            ? "today"
-            : new Date(
-                  today.getFullYear(),
-                  today.getMonth(),
-                  today.getDate() + 1,
-                ).toDateString() === whenDate.toDateString()
-              ? "tomorrow"
-              : "later";
-        article.dataset.slot = whenDate.getHours() >= 17 ? "evening" : "day";
-        article.dataset.capacity = "4";
-        const visual = document.createElement("div");
-        visual.className = `listing-visual visual-${kind}`;
-        const label = document.createElement("span");
-        label.className = "visual-label";
-        label.textContent = place;
-        visual.append(label);
-        const body = document.createElement("div");
-        body.className = "listing-body";
-        const source = document.createElement("div");
-        source.className = "source individual";
-        source.innerHTML = '<i class="dot"></i>Community · Preview listing';
-        const heading = document.createElement("h3");
-        heading.textContent = title;
-        const details = document.createElement("div");
-        details.className = "details";
-        const detailA = document.createElement("span");
-        detailA.textContent =
-          kind === "dining"
-            ? "Reservation"
-            : kind === "stay"
-              ? "Room"
-              : "Ticket";
-        const detailB = document.createElement("span");
-        detailB.textContent = `${when} · Transfer ${transfer.toLowerCase()}`;
-        details.append(detailA, detailB);
-        const foot = document.createElement("div");
-        foot.className = "listing-foot";
-        const priceBox = document.createElement("div");
-        const amount = document.createElement("span");
-        amount.className = "price";
-        amount.textContent = `S$${price}`;
-        priceBox.append(amount);
-        const availability = document.createElement("span");
-        availability.className = "time";
-        availability.textContent = "Sample · not bookable";
-        foot.append(priceBox, availability);
-        const detailButton = document.createElement("button");
-        detailButton.className = "offer-details";
-        detailButton.type = "button";
-        detailButton.textContent = "View offer details";
-        detailButton.addEventListener("click", () => openOffer(detailButton));
-        body.append(source, heading, details, foot, detailButton);
-        article.append(visual, body);
-        $("#listings").prepend(article);
-        cards.unshift(article);
-        sellerDialog.close();
-        event.target.reset();
-        selectedSource = "all";
-        selectedWhen = "today";
-        partySize = 1;
-        queryTokens = [];
-        $("#destination").value = "";
-        $("#origin").value = "";
-        $("#destinationRoute").value = "";
-        $("#when").value = "today";
-        $("#party").value = "1";
-        $$(".filter[data-source]").forEach((button) => {
-          const active = button.dataset.source === "all";
-          button.classList.toggle("active", active);
-          button.setAttribute("aria-pressed", String(active));
-        });
-        setCategory("all");
-        filterCards();
-        $("#discover").scrollIntoView({ behavior: "smooth" });
-        say("Preview listing added. It has not been published.");
-      });
-      $("#signin").addEventListener("click", () =>
-        say("Sign-in is not connected in this preview."),
-      );
-      $("#editSearch").addEventListener("click", () => {
-        $("#searchForm").scrollIntoView({
-          behavior: "smooth",
-          block: "center",
-        });
-        $("#destination").focus();
-      });
-      $("#closeOffer").addEventListener("click", () =>
-        $("#offerDialog").close(),
-      );
-      $("#helpBtn").addEventListener("click", () =>
-        $("#helpDialog").showModal(),
-      );
-      $("#closeHelp").addEventListener("click", () => $("#helpDialog").close());
-      const menuToggle = $("#menuToggle"),
-        mainNav = $("#mainNav");
-      menuToggle.addEventListener("click", () => {
-        const expanded = menuToggle.getAttribute("aria-expanded") === "true";
-        menuToggle.setAttribute("aria-expanded", String(!expanded));
-        mainNav.classList.toggle("open", !expanded);
-      });
-      mainNav.querySelectorAll("a").forEach((link) =>
-        link.addEventListener("click", () => {
-          menuToggle.setAttribute("aria-expanded", "false");
-          mainNav.classList.remove("open");
-        }),
-      );
-      const minDate = new Date(
-        Date.now() - new Date().getTimezoneOffset() * 60000,
-      )
-        .toISOString()
-        .slice(0, 16);
-      $("#sellTime").min = minDate;
-      updateSearchLabels();
-      filterCards();
-      loadBackendListings();
-      function updateCheckoutTotal() {
-        const quantity = Math.max(1, Number($("#checkoutQuantity").value || 1));
-        const price = Number($("#checkoutOffer").dataset.price || 0);
-        const fee = Number($("#checkoutOffer").dataset.fee || 0);
-        $("#checkoutTotal").value =
-          `S$${((price + fee) * quantity).toFixed(2)}`;
-      }
-      $("#checkoutQuantity").addEventListener("input", updateCheckoutTotal);
-      $("#checkoutOffer").addEventListener("click", async () => {
-        if (!$("#checkoutForm").reportValidity()) return;
-        const listingId = $("#checkoutOffer").dataset.listingId;
-        const response = await fetch(`/api/listings/${listingId}/checkout`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            quantity: Number($("#checkoutQuantity").value),
-            buyerName: $("#buyerName").value.trim(),
-            buyerEmail: $("#buyerEmail").value.trim(),
-            acceptedTerms: $("#acceptTerms").checked,
-          }),
-        });
-        const booking = await response.json();
-        if (!response.ok) {
-          say(booking.error || "Checkout could not be completed.");
-          return;
-        }
-        $("#availabilityCopy").textContent =
-          `Purchase confirmed · Reference ${booking.id}`;
-        $("#checkoutForm").hidden = true;
-        $("#checkoutOffer").hidden = true;
-        say(`Booking confirmed. Total S$${booking.total.toFixed(2)}.`);
-        await loadBackendListings(true);
-      });
-    </script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=$("#toast");let toastTimer,offerRequestVersion=0;
+let selectedCategory="all",selectedSource="all",queryTokens=[],selectedWhen="all",partySize=1;
+let cards=$$(".listing");
+function say(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),3000)}
+function singaporeParts(date){return Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Singapore",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(date).map(p=>[p.type,p.value]))}
+function classifyDay(date){const a=singaporeParts(new Date()),b=singaporeParts(date);const x=Date.UTC(+a.year,+a.month-1,+a.day),y=Date.UTC(+b.year,+b.month-1,+b.day),n=Math.round((y-x)/86400000);return n===0?"today":n===1?"tomorrow":"later"}
+function createBackendCard(listing){
+ const date=new Date(listing.dateTime),hours=(date.getTime()-Date.now())/3600000;if(Number.isNaN(date.getTime())||hours<=0)return null;
+ const article=document.createElement("article");article.className="listing";article.dataset.listingId=listing.id;article.dataset.category=listing.category;article.dataset.source="individual";article.dataset.search=(listing.title+" "+listing.place+" "+listing.category+" "+(listing.provider||"")).toLowerCase();article.dataset.hours=String(hours);article.dataset.day=classifyDay(date);article.dataset.slot=+singaporeParts(date).hour>=17?"evening":"day";article.dataset.capacity=String(listing.capacity);
+ const classes={flight:"visual-flight",dining:"visual-dinner",stay:"visual-stay",bus:"visual-bus"},visual=document.createElement("div");visual.className="listing-visual "+(classes[listing.category]||"visual-dinner");const label=document.createElement("span");label.className="visual-label";label.textContent=listing.place;visual.append(label);
+ const body=document.createElement("div");body.className="listing-body";const source=document.createElement("div");source.className="source individual";const dot=document.createElement("i");dot.className="dot";source.append(dot,document.createTextNode(" "+(listing.provider||"Seller")));
+ const heading=document.createElement("h3");heading.textContent=listing.title;
+ const details=document.createElement("div");details.className="details";const kind=document.createElement("span");kind.textContent=(listing.category==="dining"?"Reservation":listing.category==="stay"?"Room":"Ticket")+" · "+listing.capacity+" remaining";const dateText=document.createElement("span");dateText.textContent=date.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Singapore"})+" · Transfer "+String(listing.transferStatus||"unknown").toLowerCase();details.append(kind,dateText);
+ const foot=document.createElement("div");foot.className="listing-foot";const priceBox=document.createElement("div"),price=document.createElement("span"),fee=document.createElement("span");price.className="price";price.textContent="S$"+Number(listing.price).toFixed(2);fee.className="fee-label";fee.textContent="+ S$"+Number(listing.fee||0).toFixed(2)+" fee";priceBox.append(price,fee);const time=document.createElement("span");time.className="time";time.textContent="Seller listing";foot.append(priceBox,time);
+ const action=document.createElement("button");action.className="offer-details";action.type="button";action.textContent="Buy now";action.setAttribute("aria-label","Buy now: "+listing.title);action.addEventListener("click",()=>openOffer(action));body.append(source,heading,details,foot,action);article.append(visual,body);return article
+}
+async function loadBackendListings(refresh=false){try{const response=await fetch("/api/listings");if(!response.ok)throw new Error("Could not load live seller listings.");const listings=await response.json();if(refresh)$$(".listing[data-listing-id]").forEach(card=>card.remove());listings.forEach(listing=>{if(cards.some(card=>card.dataset.listingId===listing.id))return;const item=createBackendCard(listing);if(item)$("#listings").prepend(item)});cards=$$(".listing");filterCards()}catch(error){$("#resultText").textContent=error.message}}
+function updateSearchLabels(){const type=$("#category").value,route=type==="flight"||type==="bus",was=$("#searchForm").classList.contains("route-mode");if(route!==was){if(route)$("#destination").value="";else{$("#origin").value="";$("#destinationRoute").value=""}}$("#searchForm").classList.toggle("route-mode",route);$("#placeField").hidden=route;$("#originField").hidden=!route;$("#destinationField").hidden=!route;$("#origin").placeholder=type==="flight"?"Origin city or airport":"Departing from";$("#destinationRoute").placeholder=type==="flight"?"Arrival city or airport":"Traveling to";$("#whereLabel").textContent=type==="dining"?"Restaurant or area":type==="stay"?"Area or hotel":"Where to?";$("#destination").placeholder=type==="dining"?"Venue or neighborhood":"City, venue, or experience";$("#partyLabel").textContent=type==="flight"?"Travelers":type==="bus"?"Passengers":type==="stay"?"Guests":"Party size";$("#party").options[0].text=type==="dining"?"1 guest":"1 person";for(let i=1;i<$("#party").options.length;i++)$("#party").options[i].text=type==="dining"?(i+1)+" guests":(i+1)+" people"}
+function currentFilterActive(){return selectedCategory!=="all"||selectedSource!=="all"||queryTokens.length>0||selectedWhen!=="all"||partySize!==1}
+function filterCards(){let shown=0;for(const card of cards){const q=card.dataset.search||"",hours=Number(card.dataset.hours),day=card.dataset.day||"later",capacity=Number(card.dataset.capacity||1);const matchTime=selectedWhen==="all"?true:selectedWhen==="today"?day==="today":selectedWhen==="tomorrow"?day==="tomorrow":selectedWhen==="tonight"?card.dataset.slot==="evening":day!=="later"&&hours<=Number(selectedWhen);const visible=(selectedCategory==="all"||card.dataset.category===selectedCategory)&&(selectedSource==="all"||card.dataset.source===selectedSource)&&(!queryTokens.length||queryTokens.every(token=>q.includes(token)))&&matchTime&&capacity>=partySize;card.hidden=!visible;if(visible)shown++}$("#resultText").textContent=shown?shown+" "+(shown===1?"offer":"offers")+" match your search.":"No upcoming offers match. Try widening filters or choosing another time.";$("#resetFilters").hidden=!currentFilterActive()}
+function setCategory(value){selectedCategory=value;$("#category").value=value;$$(".cat").forEach(button=>{const active=button.dataset.category===value;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active))});updateSearchLabels()}
+$$(".cat").forEach(button=>button.addEventListener("click",()=>{setCategory(button.dataset.category);filterCards()}));
+$$(".filter[data-source]").forEach(button=>button.addEventListener("click",()=>{selectedSource=button.dataset.source;$$(".filter[data-source]").forEach(item=>{const active=item.dataset.source===selectedSource;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});filterCards()}));
+$("#category").addEventListener("change",event=>setCategory(event.target.value));$("#when").addEventListener("change",event=>{selectedWhen=event.target.value});$("#party").addEventListener("change",event=>{partySize=+event.target.value});
+$("#searchForm").addEventListener("submit",event=>{event.preventDefault();selectedCategory=$("#category").value;selectedWhen=$("#when").value;partySize=+$("#party").value;queryTokens=($("#origin").value+" "+$("#destinationRoute").value+" "+$("#destination").value).trim().toLowerCase().split(/\s+/).filter(Boolean);setCategory(selectedCategory);filterCards();$("#discover").scrollIntoView({behavior:"smooth"});$("#resultText").focus()});
+$("#resetFilters").addEventListener("click",()=>{selectedSource="all";selectedWhen="all";partySize=1;queryTokens=[];$("#destination").value="";$("#origin").value="";$("#destinationRoute").value="";$("#when").value="all";$("#party").value="1";$$(".filter[data-source]").forEach(button=>{const active=button.dataset.source==="all";button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active))});setCategory("all");filterCards()});
+function resetCheckout(){ $("#checkoutForm").reset();$("#checkoutForm").hidden=true;$("#checkoutError").textContent="";$("#availabilityCopy").textContent="";$("#checkoutOffer").hidden=true;$("#checkoutOffer").disabled=false;$("#checkoutOffer").dataset.listingId="";$("#checkoutQuantity").removeAttribute("max");$("#checkoutTotal").value="S$0.00" }
+async function openOffer(button){const version=++offerRequestVersion,card=button.closest(".listing"),id=card.dataset.listingId,title=card.querySelector("h3").textContent,source=card.querySelector(".source").textContent.trim(),details=[...card.querySelectorAll(".details span")].map(node=>node.textContent).join(" · "),price=card.querySelector(".price").textContent;resetCheckout();$("#offerTitle").textContent=title;$("#offerCopy").textContent=source+". "+details+". "+price+".";if(!$("#offerDialog").open)$("#offerDialog").showModal();if(!id){$("#availabilityCopy").textContent="Sample offer · not bookable. This card is illustrative and cannot be checked out.";return}$("#availabilityCopy").textContent="Checking live availability…";try{const response=await fetch("/api/listings/"+encodeURIComponent(id)+"/availability"),data=await response.json();if(version!==offerRequestVersion)return;if(!response.ok)throw new Error(data.error||"Availability could not be checked.");$("#availabilityCopy").textContent=data.available?"Remaining: "+data.capacity+" · Fee: S$"+Number(data.fee).toFixed(2)+" · "+data.cancellationPolicy:"This listing is no longer available.";$("#offerCopy").textContent+=" Final terms: "+data.terms;if(!data.available)return;$("#checkoutForm").hidden=false;$("#checkoutQuantity").max=String(data.capacity);$("#checkoutOffer").dataset.listingId=id;$("#checkoutOffer").dataset.price=String(data.price);$("#checkoutOffer").dataset.fee=String(data.fee);$("#checkoutOffer").hidden=false;updateCheckoutTotal()}catch(error){if(version!==offerRequestVersion)return;$("#availabilityCopy").textContent="";$("#checkoutError").textContent=error.message}}
+$$(".offer-details:not(:disabled)").forEach(button=>button.addEventListener("click",()=>openOffer(button)));
+$$(".saved").forEach(button=>button.addEventListener("click",()=>{const saved=button.classList.toggle("is-saved");button.setAttribute("aria-pressed",String(saved));button.style.color=saved?"#a05245":"";say(saved?"Saved in this preview.":"Removed from your saved list.")}));
+$("#sellBtn").addEventListener("click",()=>{window.location.href="/seller.html"});$("#signin").addEventListener("click",()=>say("Buyer sign-in is not connected in this prototype."));$("#editSearch").addEventListener("click",()=>{$("#searchForm").scrollIntoView({behavior:"smooth",block:"center"});$("#destination").focus()});
+$("#closeOffer").addEventListener("click",()=>{offerRequestVersion++;$("#offerDialog").close();resetCheckout()});$("#helpBtn").addEventListener("click",()=>$("#helpDialog").showModal());$("#closeHelp").addEventListener("click",()=>$("#helpDialog").close());
+const menuToggle=$("#menuToggle"),mainNav=$("#mainNav");menuToggle.addEventListener("click",()=>{const expanded=menuToggle.getAttribute("aria-expanded")==="true";menuToggle.setAttribute("aria-expanded",String(!expanded));mainNav.classList.toggle("open",!expanded)});mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{menuToggle.setAttribute("aria-expanded","false");mainNav.classList.remove("open")}));
+function updateCheckoutTotal(){const quantity=Math.max(1,+$("#checkoutQuantity").value||1),priceCents=Math.round(100*Number($("#checkoutOffer").dataset.price||0)),feeCents=Math.round(100*Number($("#checkoutOffer").dataset.fee||0));$("#checkoutTotal").value="S$"+(((priceCents+feeCents)*quantity)/100).toFixed(2)}
+$("#checkoutQuantity").addEventListener("input",updateCheckoutTotal);
+$("#checkoutOffer").addEventListener("click",async()=>{const button=$("#checkoutOffer");if(button.disabled||!$("#checkoutForm").reportValidity())return;button.disabled=true;$("#checkoutError").textContent="";try{const response=await fetch("/api/listings/"+encodeURIComponent(button.dataset.listingId)+"/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({quantity:+$("#checkoutQuantity").value,buyerName:$("#buyerName").value.trim(),buyerEmail:$("#buyerEmail").value.trim(),acceptedTerms:$("#acceptTerms").checked})});const booking=await response.json();if(!response.ok)throw new Error(booking.error||"Checkout could not be completed.");$("#availabilityCopy").textContent="Prototype booking created · Reference "+booking.id+". No payment was taken.";$("#checkoutForm").hidden=true;button.hidden=true;say("Prototype booking created. No payment was taken.");await loadBackendListings(true)}catch(error){$("#checkoutError").textContent=error.message||"Checkout could not be completed. Try again.";button.disabled=false}});
+updateSearchLabels();filterCards();loadBackendListings();
+</script>
   </body>
 </html>
