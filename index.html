@@ -1257,7 +1257,7 @@
               aria-live="polite"
               tabindex="-1"
             >
-              ˜ Sample offers only. Availability is not live.
+              Live seller listings and sample provider offers.
             </p>
           </div>
           <div class="filters" aria-label="Filter by seller">
@@ -1328,9 +1328,7 @@
                   >Leaves in 2h</span
                 >
               </div>
-              <button class="offer-details" type="button">
-                View offer details
-              </button>
+              <button class="offer-details" type="button">Buy now</button>
             </div>
           </article>
           <article
@@ -1375,9 +1373,7 @@
                 <div><span class="price">S$24</span></div>
                 <span class="time">2 seats available</span>
               </div>
-              <button class="offer-details" type="button">
-                View offer details
-              </button>
+              <button class="offer-details" type="button">Buy now</button>
             </div>
           </article>
           <article
@@ -1420,9 +1416,7 @@
                 <div><span class="price">S$112</span></div>
                 <span class="time">1 room left</span>
               </div>
-              <button class="offer-details" type="button">
-                View offer details
-              </button>
+              <button class="offer-details" type="button">Buy now</button>
             </div>
           </article>
           <article
@@ -1469,9 +1463,7 @@
                 <div><span class="price">S$9</span></div>
                 <span class="time">Leaves in 4h</span>
               </div>
-              <button class="offer-details" type="button">
-                View offer details
-              </button>
+              <button class="offer-details" type="button">Buy now</button>
             </div>
           </article>
           <article
@@ -1516,9 +1508,7 @@
                 <div><span class="price">S$18</span></div>
                 <span class="time">Just released</span>
               </div>
-              <button class="offer-details" type="button">
-                View offer details
-              </button>
+              <button class="offer-details" type="button">Buy now</button>
             </div>
           </article>
           <article
@@ -1563,9 +1553,7 @@
                 <div><span class="price">S$96</span></div>
                 <span class="time">Available tonight</span>
               </div>
-              <button class="offer-details" type="button">
-                View offer details
-              </button>
+              <button class="offer-details" type="button">Buy now</button>
             </div>
           </article>
         </div>
@@ -1577,20 +1565,12 @@
         <div class="wrap trust-inner">
           <h2>Know what’s confirmed.</h2>
           <p class="trust-copy">
-            This preview uses sample offers. No provider inventory, seller
-            checks, payments, or booking confirmations are connected. A real
-            offer should show transfer eligibility, seller verification, total
-            price, and cancellation terms before payment.
+            Seller inventory is stored and checked live. Availability is confirmed at checkout, with final price and cancellation terms shown before purchase. Payment provider integration is still required for real card charges.
           </p>
           <div class="trust-stats">
-            <div><strong>Sample</strong><span>Illustrative listings</span></div>
-            <div>
-              <strong>Not live</strong
-              ><span>Availability is not confirmed</span>
-            </div>
-            <div>
-              <strong>Preview</strong><span>Checkout is not connected</span>
-            </div>
+            <div><strong>Live</strong><span>Seller inventory</span></div>
+            <div><strong>Checked</strong><span>Availability at checkout</span></div>
+            <div><strong>Prototype</strong><span>No real card charge</span></div>
           </div>
         </div>
       </section>
@@ -1639,7 +1619,7 @@
               />
             </div>
             <div class="dialog-field">
-              <label for="checkoutTotal">Demo total</label>
+              <label for="checkoutTotal">Purchase total</label>
               <input id="checkoutTotal" readonly value="S$0.00" />
             </div>
             <div class="dialog-field full">
@@ -1652,7 +1632,7 @@
         </form>
         <div class="dialog-actions">
           <button class="btn btn-dark" id="checkoutOffer" type="button" hidden>
-            Confirm demo booking
+            Complete purchase
           </button>
           <button class="btn btn-dark" id="closeOffer" type="button">
             Close
@@ -1807,7 +1787,7 @@
           <h3></h3>
           <div class="details"><span>${listing.category === "dining" ? "Reservation" : listing.category === "stay" ? "Room" : "Ticket"} · ${listing.capacity} available</span><span>${date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })} · Transfer ${listing.transferStatus.toLowerCase()}</span></div>
           <div class="listing-foot"><div><span class="price">S$${Number(listing.price).toFixed(2)}</span></div><span class="time">Seller listing</span></div>
-          <button class="offer-details" type="button">View offer details</button>`;
+          <button class="offer-details" type="button">Buy now</button>`;
         body.querySelector("h3").textContent = listing.title;
         body
           .querySelector(".offer-details")
@@ -2239,7 +2219,7 @@
           return;
         }
         $("#availabilityCopy").textContent =
-          `Demo booking confirmed · Reference ${booking.id}`;
+          `Purchase confirmed · Reference ${booking.id}`;
         $("#checkoutForm").hidden = true;
         $("#checkoutOffer").hidden = true;
         say(`Booking confirmed. Total S$${booking.total.toFixed(2)}.`);

@@ -305,6 +305,9 @@ const server = http.createServer(async (request, response) => {
           error: "Quantity must be a positive whole number.",
         });
       }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyerEmail)) {
+        return sendJson(response, 400, { error: "Enter a valid buyer email." });
+      }
 
       const listings = readListings();
       const index = listings.findIndex((item) => item.id === checkoutMatch[1]);
@@ -345,7 +348,7 @@ const server = http.createServer(async (request, response) => {
         fee: Math.round(fee * quantity * 100) / 100,
         total:
           Math.round((listing.price * quantity + fee * quantity) * 100) / 100,
-        paymentStatus: "demo-confirmed",
+        paymentStatus: "prototype-confirmed",
         status: "confirmed",
         createdAt: new Date().toISOString(),
       };
