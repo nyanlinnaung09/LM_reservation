@@ -1,0 +1,57 @@
+name: Node tests and HTTP smoke checks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run node:test suite
+        run: npm test
+      - name: Start server and verify HTTP boundaries
+        env:
+          SELLER_TOKEN: ci-test-token
+          SELLER_ID: ci-seller
+          PORT: 4317
+        run: |
+          node server.js > /tmp/lastminute-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:4317/api/health >/dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then cat /tmp/lastminute-server.log; exit 1; fi
+
+          curl --fail --silent --show-error http://127.0.0.1:4317/api/health
+
+          unauth_status=$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4317/api/seller/listings)
+          test "$unauth_status" = "401"
+
+          auth_status=$(curl --silent --output /dev/null --write-out '%{http_code}' --header 'Authorization: Bearer ci-test-token' http://127.0.0.1:4317/api/seller/listings)
+          test "$auth_status" = "200"
+
+          for protected_path in /data/bookings.json /server.js /package.json; do
+            hidden_status=$(curl --path-as-is --silent --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:4317$protected_path")
+            test "$hidden_status" = "404"
+          done
+
+          unsupported_status=$(curl --silent --output /dev/null --write-out '%{http_code}' --request DELETE http://127.0.0.1:4317/api/health)
+          test "$unsupported_status" = "405"
+
+          invalid_path_status=$(curl --path-as-is --silent --output /dev/null --write-out '%{http_code}' 'http://127.0.0.1:4317/api/%E0%A4%A')
+          test "$invalid_path_status" = "400"
+
+          invalid_listing_status=$(curl --silent --output /dev/null --write-out '%{http_code}' --request POST --header 'Authorization: Bearer ci-test-token' --header 'Content-Type: application/json' --data '{}' http://127.0.0.1:4317/api/listings)
+          test "$invalid_listing_status" = "400"

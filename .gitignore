@@ -1,5 +1,4 @@
-/data/*.json
-/data/*.tmp
+/data/
 .env
 .env.*
 !.env.example

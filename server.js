@@ -141,8 +141,10 @@ function validateListing(input, options = {}) {
   const provider = String(input.provider || "").trim().slice(0, 80);
   const cancellationPolicy = String(input.cancellationPolicy || "No cancellation terms provided.").trim().slice(0, 300);
   const terms = String(input.terms || "Final terms must be confirmed before purchase.").trim().slice(0, 500);
-  const price = amountToCents(input.priceCents != null ? (input.priceCents / 100) : input.price, "Price", 100);
-  const fee = amountToCents(input.feeCents != null ? (input.feeCents / 100) : (input.fee == null ? "0" : input.fee), "Fee", 0);
+  const priceInput = input.price !== undefined ? input.price : input.priceCents != null ? input.priceCents / 100 : undefined;
+  const feeInput = input.fee !== undefined ? input.fee : input.feeCents != null ? input.feeCents / 100 : "0";
+  const price = amountToCents(priceInput, "Price", 100);
+  const fee = amountToCents(feeInput, "Fee", 0);
   const capacityValue = input.capacity === undefined ? 1 : Number(input.capacity);
   const dateTime = singaporeIso(input.dateTime);
 
@@ -279,6 +281,8 @@ function createServer(options = {}) {
     now: options.rateLimitNow || Date.now,
   });
   let writeQueue = Promise.resolve();
+  const persistListings = options.persistListings || ((value) => writeListings(value, listingsFile));
+  const persistBookings = options.persistBookings || ((value) => writeBookings(value, bookingsFile));
 
   function withWriteLock(action) {
     const current = writeQueue.then(action, action);
@@ -388,7 +392,7 @@ function createServer(options = {}) {
           updatedAt: now().toISOString(),
         };
         listings.unshift(listing);
-        writeListings(listings, listingsFile);
+        persistListings(listings);
         return listing;
       });
       return sendJson(response, 201, publicListing(saved));
@@ -465,11 +469,11 @@ function createServer(options = {}) {
         };
         bookings.unshift(result);
         const previousBookings = readCurrentBookings();
-        writeBookings(bookings, bookingsFile);
+        persistBookings(bookings);
         try {
-          writeListings(listings, listingsFile);
+          persistListings(listings);
         } catch (error) {
-          try { writeBookings(previousBookings, bookingsFile); }
+          try { persistBookings(previousBookings); }
           catch (rollbackError) {
             logError(logger, "Checkout rollback failed; bookings and listing stock may require repair.", rollbackError);
           }
@@ -513,7 +517,7 @@ function createServer(options = {}) {
             const index = listings.findIndex((item) => item.id === id && item.sellerId === owner);
             if (index < 0) return false;
             listings.splice(index, 1);
-            writeListings(listings, listingsFile);
+            persistListings(listings);
             return true;
           });
           return deleted
@@ -530,7 +534,7 @@ function createServer(options = {}) {
           const validated = validateListing(merged, { now: now(), allowPast });
           if (validated.error) return { error: validated.error, status: 400 };
           listings[index] = { ...listings[index], ...validated.value, sellerId: owner, updatedAt: now().toISOString() };
-          writeListings(listings, listingsFile);
+          persistListings(listings);
           return { listing: listings[index] };
         });
         if (result.error) return sendJson(response, result.status, { error: result.error });
