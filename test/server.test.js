@@ -251,3 +251,29 @@ test("zero capacity is valid only for sold listings and money is limited to cent
   assert.match(validateListing(listing({ status: "active", capacity: 0 })).error, /sold listings/);
   assert.match(validateListing(listing({ price: "1.999" })).error, /two decimal/);
 });
+
+
+test("demo mode seeds offers that can be booked immediately without payment", async (t) => {
+  const { base } = await harness(t, () => ({ demoMode: true }));
+  const offers = await request(base, "/api/listings");
+  assert.equal(offers.response.status, 200);
+  const demoOffer = offers.body.find((item) => item.demo === true);
+  assert.ok(demoOffer, "a clearly marked test offer is available");
+  assert.ok(Date.parse(demoOffer.dateTime) > Date.now());
+
+  const booking = await request(base, "/api/listings/" + encodeURIComponent(demoOffer.id) + "/checkout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      quantity: 1,
+      buyerName: "Demo Buyer",
+      buyerEmail: "demo@example.com",
+      acceptedTerms: true,
+    }),
+  });
+  assert.equal(booking.response.status, 201);
+  assert.equal(booking.body.paymentStatus, "prototype-confirmed");
+  assert.equal(booking.body.total, 50.4);
+  const remaining = await request(base, "/api/listings/" + encodeURIComponent(demoOffer.id) + "/availability");
+  assert.equal(remaining.body.capacity, demoOffer.capacity - 1);
+});

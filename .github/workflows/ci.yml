@@ -22,6 +22,7 @@ jobs:
         env:
           SELLER_TOKEN: ci-test-token
           SELLER_ID: ci-seller
+          DEMO_MODE: 'true'
           PORT: 4317
         run: |
           node server.js > /tmp/lastminute-server.log 2>&1 &
@@ -35,6 +36,12 @@ jobs:
           if [ "$ready" -ne 1 ]; then cat /tmp/lastminute-server.log; exit 1; fi
 
           curl --fail --silent --show-error http://127.0.0.1:4317/api/health
+
+          demo_id=$(curl --fail --silent --show-error http://127.0.0.1:4317/api/listings | node -e 'let data="";process.stdin.on("data",c=>data+=c).on("end",()=>process.stdout.write(JSON.parse(data).find(item=>item.demo).id))')
+          demo_booking=$(curl --silent --show-error --write-out '\n%{http_code}' --request POST --header 'Content-Type: application/json' --data '{"quantity":1,"buyerName":"Demo Buyer","buyerEmail":"demo@example.com","acceptedTerms":true}' "http://127.0.0.1:4317/api/listings/$demo_id/checkout")
+          booking_status=$(printf '%s' "$demo_booking" | tail -n 1)
+          test "$booking_status" = "201"
+          printf '%s' "$demo_booking" | sed '$d' | node -e 'let data="";process.stdin.on("data",c=>data+=c).on("end",()=>{const booking=JSON.parse(data);if(booking.paymentStatus!=="prototype-confirmed"||booking.total!==50.4)process.exit(1)})'
 
           unauth_status=$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:4317/api/seller/listings)
           test "$unauth_status" = "401"

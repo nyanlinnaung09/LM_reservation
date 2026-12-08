@@ -283,6 +283,59 @@ function createServer(options = {}) {
   let writeQueue = Promise.resolve();
   const persistListings = options.persistListings || ((value) => writeListings(value, listingsFile));
   const persistBookings = options.persistBookings || ((value) => writeBookings(value, bookingsFile));
+  const demoMode = options.demoMode === undefined
+    ? process.env.DEMO_MODE === "true"
+    : Boolean(options.demoMode);
+
+  if (demoMode) {
+    const existing = readCurrentListings();
+    const hasBookableDemo = existing.some((listing) =>
+      listing.demo === true && listing.status === "active" && !isExpired(listing, now()));
+    if (!hasBookableDemo) {
+      const createdAt = now().toISOString();
+      const demoOffers = [
+        {
+          id: "demo-dining-" + crypto.randomUUID(),
+          category: "dining",
+          title: "Table for two at Juniper",
+          place: "Tiong Bahru, Singapore",
+          transferStatus: "Allowed",
+          provider: "Demo host",
+          priceCents: 4800,
+          feeCents: 240,
+          capacity: 4,
+          dateTime: singaporeIso(new Date(now().getTime() + 4 * 60 * 60 * 1000).toISOString()),
+          status: "active",
+          sellerId,
+          demo: true,
+          cancellationPolicy: "Demo offer. Cancel any time before the reservation.",
+          terms: "Demo booking only. No payment will be collected.",
+          createdAt,
+          updatedAt: createdAt,
+        },
+        {
+          id: "demo-stay-" + crypto.randomUUID(),
+          category: "stay",
+          title: "Late check-in at The Linden",
+          place: "Bugis, Singapore",
+          transferStatus: "Allowed",
+          provider: "Demo host",
+          priceCents: 8900,
+          feeCents: 445,
+          capacity: 2,
+          dateTime: singaporeIso(new Date(now().getTime() + 9 * 60 * 60 * 1000).toISOString()),
+          status: "active",
+          sellerId,
+          demo: true,
+          cancellationPolicy: "Demo offer. Cancel any time before check-in.",
+          terms: "Demo booking only. No payment will be collected.",
+          createdAt,
+          updatedAt: createdAt,
+        },
+      ];
+      persistListings([...existing, ...demoOffers]);
+    }
+  }
 
   function withWriteLock(action) {
     const current = writeQueue.then(action, action);

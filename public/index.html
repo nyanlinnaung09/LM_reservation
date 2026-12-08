@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Playfair+Display:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -24,7 +24,7 @@
         --green: #466b50;
         --shadow: 0 18px 48px rgba(66, 48, 29, 0.09);
         --serif: "Playfair Display", Georgia, serif;
-        --sans: "DM Sans", Arial, sans-serif;
+        --sans: "Atkinson Hyperlegible", Arial, sans-serif;
       }
       * {
         box-sizing: border-box;
@@ -1080,6 +1080,106 @@
       }
     
       .sample-mark{position:absolute;z-index:2;top:12px;left:12px;background:#fffefa;color:#5c422e;border:1px solid #e7e1d6;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:700}.sample-cta:disabled{cursor:not-allowed;opacity:.68}.fee-label{display:block;color:#716b61;font-size:10px;margin-top:3px}.form-error{color:#9d493f;font-size:12px;min-height:1.2em;margin:6px 0}.search-box .field{border:0!important}@media(min-width:821px){.search-box .field{border-right:1px solid var(--line)!important}}.search-box .field[hidden]{display:none!important}
+      
+      /* Lastminute visual refresh: warm surfaces, clearer type and touch targets. */
+      :root {
+        --paper: #f4f0e8;
+        --white: #fffefa;
+        --ink: #29251f;
+        --muted: #625d54;
+        --brown: #795437;
+        --brown-dark: #4f3625;
+        --line: #ded5c8;
+        --pale: #ebe2d5;
+        --shadow: 0 16px 38px rgba(51, 37, 23, .11);
+        --sans: "Atkinson Hyperlegible", Arial, sans-serif;
+      }
+      html { scroll-behavior: smooth; }
+      body { font-size: 16px; line-height: 1.55; }
+      ::selection { background: #d8c4aa; color: #29251f; }
+      .wrap { width: min(1200px, calc(100% - 64px)); }
+      .topbar { height: 82px; }
+      .brand { font-size: 23px; }
+      .nav, .sign { font-size: 15px; }
+      .hero { padding: clamp(58px, 8vw, 94px) 0 48px; }
+      .hero h1 { font-size: clamp(48px, 7vw, 78px); line-height: 1.04; letter-spacing: -.035em; }
+      .hero p { max-width: 58ch; font-size: 17px; line-height: 1.65; color: #554e44; }
+      .search-box { border-radius: 18px; padding: 10px; gap: 4px; box-shadow: 0 14px 34px rgba(51,37,23,.09); }
+      .field { padding: 12px 15px; }
+      .field label { font-size: 12px; letter-spacing: .045em; color: #554e44; }
+      .field select, .field input { font-size: 16px; min-height: 28px; }
+      .btn { min-height: 46px; padding: 12px 19px; font-size: 15px; border-radius: 11px; }
+      .cat { min-height: 44px; padding: 10px 17px; font-size: 14px; }
+      .section { padding: 38px 0 84px; }
+      .section h2 { font-size: 34px; letter-spacing: -.02em; }
+      .section-sub { font-size: 15px; color: #625d54; }
+      .sample-note { margin: -8px 0 18px; font-size: 14px; color: #554e44; }
+      .filters { gap: 9px; }
+      .filter { min-height: 42px; padding: 9px 14px; font-size: 13px; color: #4e493f; }
+      .listings { gap: 20px; }
+      .listing { border-radius: 17px; box-shadow: 0 5px 18px rgba(51,37,23,.045); }
+      .listing-visual { height: 166px; }
+      .visual-label { font-size: 14px; }
+      .demo-tag { z-index: 1; align-self: flex-start; background: #fffefa; color: #4f3625; border-radius: 99px; padding: 7px 10px; font-size: 11px; font-weight: 700; letter-spacing: .045em; }
+      .listing-body { padding: 18px; }
+      .source { font-size: 12px; letter-spacing: .035em; margin-bottom: 9px; }
+      .listing h3 { min-height: 2.4em; font-size: 19px; line-height: 1.28; letter-spacing: -.01em; }
+      .details { align-items: flex-start; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.45; color: #554e44; }
+      .details span + span:before { content: ""; margin: 0; }
+      .listing-foot { margin-top: 16px; padding-top: 14px; }
+      .price { font-size: 26px; }
+      .fee-label, .time { font-size: 13px; color: #554e44; }
+      .offer-details { min-height: 44px; font-size: 15px; }
+      .view-all, .filter, .saved, .menu-toggle { font-family: var(--sans); }
+      .view-all { min-height: 46px; font-size: 14px; }
+      .trust { background: #e9e0d3; }
+      .trust h2, .seller-box h2 { line-height: 1.2; }
+      .trust-copy, .seller-box p { font-size: 15px; line-height: 1.65; }
+      .trust-stats span { font-size: 13px; color: #4e493f; }
+      .footer { color: #554e44; font-size: 13px; }
+      .dialog { border-radius: 20px; }
+      .dialog-inner { padding: 30px; }
+      .dialog h2 { font-size: 30px; }
+      .dialog p { font-size: 15px; line-height: 1.6; color: #554e44; }
+      .dialog-field label { font-size: 12px; letter-spacing: .045em; color: #554e44; }
+      .dialog-field input, .dialog-field select { min-height: 48px; font-size: 16px; }
+      .dialog-actions .btn { min-height: 48px; }
+      .toast { font-size: 14px; }
+      :focus-visible { outline-color: #795437; outline-offset: 3px; }
+      @media (max-width: 820px) {
+        .wrap { width: min(100% - 40px, 680px); }
+        .nav { gap: 18px; }
+        .filters { display: flex; }
+      }
+      @media (max-width: 560px) {
+        .wrap { width: calc(100% - 32px); }
+        .topbar { height: 68px; }
+        .nav-right .btn { font-size: 13px; min-height: 42px; }
+        .hero { padding: 46px 0 30px; }
+        .hero h1 { font-size: clamp(42px, 12vw, 54px); letter-spacing: -.035em; }
+        .hero p { font-size: 16px; max-width: 34ch; }
+        .field { padding: 12px; }
+        .field select, .field input { font-size: 16px; }
+        .category-row { gap: 8px; }
+        .cat { min-height: 42px; font-size: 13px; }
+        .section { padding: 30px 0 58px; }
+        .section h2 { font-size: 29px; }
+        .section-sub { font-size: 14px; }
+        .filters { gap: 6px; }
+        .filter { min-height: 40px; padding: 8px 10px; font-size: 12px; }
+        .listing { grid-template-columns: 34% 1fr; min-height: 190px; }
+        .listing-visual { min-height: 190px; }
+        .listing-body { padding: 13px; }
+        .listing h3 { font-size: 17px; }
+        .details { font-size: 13px; }
+        .price { font-size: 23px; }
+        .fee-label, .time { font-size: 12px; }
+        .offer-details { font-size: 14px; }
+        .dialog-inner { padding: 22px; }
+        .dialog h2 { font-size: 26px; }
+        .trust-copy { max-width: 48ch; }
+        .trust-stats span { font-size: 12px; }
+      }
 </style>
   </head>
   <body>
@@ -1278,7 +1378,7 @@
             </button>
           </div>
         </div>
-        <p class="sample-note">Seller listings and sample provider offers.</p>
+        <p class="sample-note">Sample cards are just for preview. Demo offers are bookable now; no payment is collected.</p>
         <div class="listings" id="listings">
           <article
             class="listing"
@@ -1681,7 +1781,7 @@ function classifyDay(date){const a=singaporeParts(new Date()),b=singaporeParts(d
 function createBackendCard(listing){
  const date=new Date(listing.dateTime),hours=(date.getTime()-Date.now())/3600000;if(Number.isNaN(date.getTime())||hours<=0)return null;
  const article=document.createElement("article");article.className="listing";article.dataset.listingId=listing.id;article.dataset.category=listing.category;article.dataset.source="individual";article.dataset.search=(listing.title+" "+listing.place+" "+listing.category+" "+(listing.provider||"")).toLowerCase();article.dataset.hours=String(hours);article.dataset.day=classifyDay(date);article.dataset.slot=+singaporeParts(date).hour>=17?"evening":"day";article.dataset.capacity=String(listing.capacity);
- const classes={flight:"visual-flight",dining:"visual-dinner",stay:"visual-stay",bus:"visual-bus"},visual=document.createElement("div");visual.className="listing-visual "+(classes[listing.category]||"visual-dinner");const label=document.createElement("span");label.className="visual-label";label.textContent=listing.place;visual.append(label);
+ const classes={flight:"visual-flight",dining:"visual-dinner",stay:"visual-stay",bus:"visual-bus"},visual=document.createElement("div");visual.className="listing-visual "+(classes[listing.category]||"visual-dinner");const label=document.createElement("span");label.className="visual-label";label.textContent=listing.place;visual.append(label);if(listing.demo){const demoTag=document.createElement("span");demoTag.className="demo-tag";demoTag.textContent="TEST OFFER";visual.append(demoTag)}
  const body=document.createElement("div");body.className="listing-body";const source=document.createElement("div");source.className="source individual";const dot=document.createElement("i");dot.className="dot";source.append(dot,document.createTextNode(" "+(listing.provider||"Seller")));
  const heading=document.createElement("h3");heading.textContent=listing.title;
  const details=document.createElement("div");details.className="details";const kind=document.createElement("span");kind.textContent=(listing.category==="dining"?"Reservation":listing.category==="stay"?"Room":"Ticket")+" · "+listing.capacity+" remaining";const dateText=document.createElement("span");dateText.textContent=date.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Singapore"})+" · Transfer "+String(listing.transferStatus||"unknown").toLowerCase();details.append(kind,dateText);
