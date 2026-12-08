@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f7f5ef" />
-    <title>Lastminute — Make today happen</title>
+    <title>LaMaR</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -1104,11 +1104,11 @@
       </button>
       <nav class="nav" id="mainNav">
         <a href="#discover">Explore</a><a href="#how">How it works</a
-        ><a href="#sell">For sellers</a>
+        ><a href="/seller.html">For sellers</a>
       </nav>
       <div class="nav-right">
         <button class="btn btn-plain sign" id="signin">Sign in</button
-        ><a class="btn btn-dark" href="#sell">List a spot</a>
+        ><a class="btn btn-dark" href="/seller.html">List a spot</a>
       </div>
     </header>
     <main>
@@ -1257,7 +1257,7 @@
               aria-live="polite"
               tabindex="-1"
             >
-              Sample offers only. Availability is not live.
+              ˜ Sample offers only. Availability is not live.
             </p>
           </div>
           <div class="filters" aria-label="Filter by seller">
@@ -1276,10 +1276,7 @@
             </button>
           </div>
         </div>
-        <p class="sample-note">
-          Sample listings for this preview · Prices in SGD · Totals and
-          availability are illustrative; fees may apply.
-        </p>
+        <p class="sample-note">Seller listings and sample provider offers.</p>
         <div class="listings" id="listings">
           <article
             class="listing"
@@ -1606,7 +1603,7 @@
             </p>
           </div>
           <button class="btn" id="sellBtn">
-            List your spot <span aria-hidden="true">→</span>
+            Open seller dashboard <span aria-hidden="true">→</span>
           </button>
         </div>
       </section>
@@ -1615,7 +1612,48 @@
       <div class="dialog-inner">
         <h2 id="offerTitle">Offer details</h2>
         <p id="offerCopy"></p>
+        <div id="availabilityCopy" class="subtitle"></div>
+        <form id="checkoutForm" hidden>
+          <div class="dialog-grid">
+            <div class="dialog-field">
+              <label for="buyerName">Name</label>
+              <input id="buyerName" autocomplete="name" required />
+            </div>
+            <div class="dialog-field">
+              <label for="buyerEmail">Email</label>
+              <input
+                id="buyerEmail"
+                type="email"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="dialog-field">
+              <label for="checkoutQuantity">Quantity</label>
+              <input
+                id="checkoutQuantity"
+                type="number"
+                min="1"
+                value="1"
+                required
+              />
+            </div>
+            <div class="dialog-field">
+              <label for="checkoutTotal">Demo total</label>
+              <input id="checkoutTotal" readonly value="S$0.00" />
+            </div>
+            <div class="dialog-field full">
+              <label
+                ><input id="acceptTerms" type="checkbox" required /> I accept
+                the final terms</label
+              >
+            </div>
+          </div>
+        </form>
         <div class="dialog-actions">
+          <button class="btn btn-dark" id="checkoutOffer" type="button" hidden>
+            Confirm demo booking
+          </button>
           <button class="btn btn-dark" id="closeOffer" type="button">
             Close
           </button>
@@ -1706,7 +1744,8 @@
       <div class="footer-inner">
         <span>© 2026 Lastminute. Make today happen.</span>
         <div class="footer-links">
-          <a href="#how">How it works</a><a href="#sell">Become a seller</a
+          <a href="#how">How it works</a
+          ><a href="/seller.html">Become a seller</a
           ><button class="footer-help" id="helpBtn" type="button">
             Help & safety
           </button>
@@ -1730,7 +1769,79 @@
         queryTokens = [],
         selectedWhen = "today",
         partySize = 1;
-      const cards = $$(".listing");
+      let cards = $$(".listing");
+
+      function createBackendCard(listing) {
+        const article = document.createElement("article");
+        article.className = "listing";
+        article.dataset.category = listing.category;
+        article.dataset.source = "individual";
+        article.dataset.search =
+          `${listing.title} ${listing.place} ${listing.category}`.toLowerCase();
+        const date = new Date(listing.dateTime);
+        const hoursUntil = Math.max(0, (date.getTime() - Date.now()) / 3600000);
+        article.dataset.hours = String(hoursUntil);
+        const today = new Date();
+        article.dataset.day =
+          date.toDateString() === today.toDateString() ? "today" : "later";
+        article.dataset.slot = date.getHours() >= 17 ? "evening" : "day";
+        article.dataset.capacity = String(listing.capacity);
+
+        const visual = document.createElement("div");
+        const visualClasses = {
+          flight: "visual-flight",
+          dining: "visual-dinner",
+          stay: "visual-stay",
+          bus: "visual-bus",
+        };
+        visual.className = `listing-visual ${visualClasses[listing.category] || "visual-dinner"}`;
+        const label = document.createElement("span");
+        label.className = "visual-label";
+        label.textContent = listing.place;
+        visual.append(label);
+
+        const body = document.createElement("div");
+        body.className = "listing-body";
+        body.innerHTML = `
+          <div class="source individual"><i class="dot"></i>Community · Seller</div>
+          <h3></h3>
+          <div class="details"><span>${listing.category === "dining" ? "Reservation" : listing.category === "stay" ? "Room" : "Ticket"} · ${listing.capacity} available</span><span>${date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })} · Transfer ${listing.transferStatus.toLowerCase()}</span></div>
+          <div class="listing-foot"><div><span class="price">S$${Number(listing.price).toFixed(2)}</span></div><span class="time">Seller listing</span></div>
+          <button class="offer-details" type="button">View offer details</button>`;
+        body.querySelector("h3").textContent = listing.title;
+        body
+          .querySelector(".offer-details")
+          .addEventListener("click", (event) => openOffer(event.currentTarget));
+        article.append(visual, body);
+        return article;
+      }
+
+      async function loadBackendListings(refresh = false) {
+        try {
+          const response = await fetch("/api/listings");
+          if (!response.ok) throw new Error("Could not load listings.");
+          const listings = await response.json();
+          if (refresh) {
+            $$(".listing[data-listing-id]").forEach((card) => card.remove());
+            cards = [];
+          }
+          listings.forEach((listing) => {
+            const existing = cards.find(
+              (card) => card.dataset.listingId === listing.id,
+            );
+            if (!existing) {
+              const article = createBackendCard(listing);
+              article.dataset.listingId = listing.id;
+              document.querySelector("#listings").prepend(article);
+            }
+          });
+          cards = $$(".listing");
+          filterCards();
+        } catch (error) {
+          say(error.message);
+        }
+      }
+
       function updateSearchLabels() {
         const type = $("#category").value;
         const route = type === "flight" || type === "bus";
@@ -1891,19 +2002,50 @@
         setCategory("all");
         filterCards();
       });
-      function openOffer(button) {
+      async function openOffer(button) {
         const card = button.closest(".listing");
         const name = card.querySelector("h3").textContent;
         const source = card.querySelector(".source").textContent.trim();
         const details = [...card.querySelectorAll(".details span")]
-          .map((x) => x.textContent)
+          .map((item) => item.textContent)
           .join(" · ");
         const price =
           card.querySelector(".price")?.textContent || "Price unavailable";
-        const individual = card.dataset.source === "individual";
+        const listingId = card.dataset.listingId;
+
         $("#offerTitle").textContent = name;
-        $("#offerCopy").textContent =
-          `${source}. ${details}. ${price}. This is a sample offer; live availability and checkout are not connected.${individual ? " Seller identity and transfer eligibility have not been verified in this preview. Confirm transfer permission, total price, and cancellation terms before any real booking." : " Provider inventory and final terms are not connected in this preview."}`;
+        $("#offerCopy").textContent = `${source}. ${details}. ${price}.`;
+        $("#availabilityCopy").textContent = "";
+        $("#checkoutForm").hidden = true;
+        $("#checkoutOffer").hidden = true;
+
+        if (listingId) {
+          try {
+            const response = await fetch(
+              `/api/listings/${listingId}/availability`,
+            );
+            const availability = await response.json();
+            if (!response.ok) throw new Error(availability.error);
+            $("#availabilityCopy").textContent = availability.available
+              ? `Live availability: ${availability.capacity} available · Fee: S$${Number(availability.fee).toFixed(2)} · ${availability.cancellationPolicy}`
+              : "This listing is no longer available.";
+            $("#offerCopy").textContent +=
+              ` Final terms: ${availability.terms}`;
+            $("#checkoutForm").hidden = !availability.available;
+            $("#checkoutOffer").hidden = !availability.available;
+            $("#checkoutQuantity").max = String(availability.capacity);
+            $("#checkoutQuantity").value = "1";
+            $("#checkoutOffer").dataset.listingId = listingId;
+            $("#checkoutOffer").dataset.price = String(availability.price);
+            $("#checkoutOffer").dataset.fee = String(availability.fee);
+            updateCheckoutTotal();
+          } catch (error) {
+            $("#availabilityCopy").textContent = error.message;
+          }
+        } else {
+          $("#offerCopy").textContent +=
+            " This is a sample listing. Live inventory and final provider terms are not included.";
+        }
         $("#offerDialog").showModal();
       }
       $$(".offer-details").forEach((button) =>
@@ -1919,8 +2061,9 @@
           );
         }),
       );
-      const sellerDialog = $("#sellerDialog");
-      $("#sellBtn").addEventListener("click", () => sellerDialog.showModal());
+      $("#sellBtn").addEventListener("click", () => {
+        window.location.href = "/seller.html";
+      });
       $("#cancelListing").addEventListener("click", () => sellerDialog.close());
       $("#sellerForm").addEventListener("submit", (event) => {
         event.preventDefault();
@@ -2068,6 +2211,40 @@
       $("#sellTime").min = minDate;
       updateSearchLabels();
       filterCards();
+      loadBackendListings();
+      function updateCheckoutTotal() {
+        const quantity = Math.max(1, Number($("#checkoutQuantity").value || 1));
+        const price = Number($("#checkoutOffer").dataset.price || 0);
+        const fee = Number($("#checkoutOffer").dataset.fee || 0);
+        $("#checkoutTotal").value =
+          `S$${((price + fee) * quantity).toFixed(2)}`;
+      }
+      $("#checkoutQuantity").addEventListener("input", updateCheckoutTotal);
+      $("#checkoutOffer").addEventListener("click", async () => {
+        if (!$("#checkoutForm").reportValidity()) return;
+        const listingId = $("#checkoutOffer").dataset.listingId;
+        const response = await fetch(`/api/listings/${listingId}/checkout`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            quantity: Number($("#checkoutQuantity").value),
+            buyerName: $("#buyerName").value.trim(),
+            buyerEmail: $("#buyerEmail").value.trim(),
+            acceptedTerms: $("#acceptTerms").checked,
+          }),
+        });
+        const booking = await response.json();
+        if (!response.ok) {
+          say(booking.error || "Checkout could not be completed.");
+          return;
+        }
+        $("#availabilityCopy").textContent =
+          `Demo booking confirmed · Reference ${booking.id}`;
+        $("#checkoutForm").hidden = true;
+        $("#checkoutOffer").hidden = true;
+        say(`Booking confirmed. Total S$${booking.total.toFixed(2)}.`);
+        await loadBackendListings(true);
+      });
     </script>
   </body>
 </html>
